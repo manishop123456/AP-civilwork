@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AP Civilworks</title>
+<meta name="claude:search" content="Website for AP Civilworks, a tile, marble, granite and stone fixing contractor in Mumbai. Scroll through 3D scenes: the company logo built as stone and gold towers, a floor being laid, six services made from the same stones, a hall of completed projects. Includes a project index by area, a floor designer and a WhatsApp enquiry form. Black, white and gold.">
+<meta name="description" content="AP Civilworks fixes tile, marble, granite and stone for developers in Mumbai and across India.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="img/logo-white.png">
+<link rel="preload" href="vendor/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="fade" aria-hidden="true"></div>
+
+<div id="load" role="status" aria-label="Loading">
+  <svg viewBox="-3 -0.1 7.4 1.8" aria-hidden="true"><path id="sw0"/><clipPath id="swc"><rect id="swr" x="-3" y="-1" width="0" height="4"/></clipPath><path id="sw1" clip-path="url(#swc)"/><defs><linearGradient id="au" x1="0" x2="1"><stop offset="0" stop-color="#8a5208"/><stop offset=".35" stop-color="#ffdf7a"/><stop offset=".6" stop-color="#c37a12"/><stop offset="1" stop-color="#f6bf4a"/></linearGradient></defs></svg>
+</div>
+
+<header>
+  <a href="#top" aria-label="AP Civilworks, home"><img src="img/logo-white.png" alt="AP Civilworks" width="700" height="430"></a>
+  <button id="mb" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav">
+    <a href="#process">How we lay</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="#founder">Founder</a><a href="#studio">Design a floor</a><a href="#contact">Contact</a>
+  </nav>
+</header>
+<div id="line" aria-hidden="true"></div>
+
+<main>
+<section class="pin" id="top" data-s="hero" style="--h:380vh"><div class="stick">
+  <div class="beat low" data-r="-1,.2"><h1>Where vision meets construction</h1><p>Tile, marble, granite and stone fixing. Mumbai, and across India.</p></div>
+  <div class="beat left" data-r=".3,.55"><h2>Developers raise the building</h2><p>Lodha, L&amp;T, Reliance, Shapoorji Pallonji, Wadhwa. 26 clients have put their floors and walls in our hands.</p></div>
+  <div class="beat left" data-r=".63,.86"><h2>We set the stone in it</h2><p>The surface people walk on, lean against and look at every day after the cranes have gone.</p></div>
+</div></section>
+
+<section class="pin" id="process" data-s="process" style="--h:620vh"><div class="stick">
+  <h2 class="sr">How a floor gets laid</h2>
+  <div class="beat step" data-r="-1,.15"><h3>Level</h3><p>Nothing sits flat on a bad base. The screed is checked for level before a single stone comes up.</p></div>
+  <div class="beat step" data-r=".18,.37"><h3>Dry lay</h3><p>Every piece is placed loose first, so the veins, shades and cuts are settled before the adhesive is mixed.</p></div>
+  <div class="beat step" data-r=".40,.56"><h3>Fix</h3><p>Bedded, tapped down and lined up, one after another, until the edges meet.</p></div>
+  <div class="beat step" data-r=".59,.75"><h3>Inlay</h3><p>Joints are filled. On this floor they are brass, the same gold line that runs through our logo.</p></div>
+  <div class="beat step" data-r=".78,2"><h3>Polish</h3><p>Ground and buffed until the floor gives the light back.</p></div>
+  <ol class="ticks" aria-hidden="true"><li>Level<li>Dry lay<li>Fix<li>Inlay<li>Polish</ol>
+</div></section>
+
+<section class="pin" id="services" data-s="services" style="--h:760vh"><div class="stick" id="svc">
+  <h2 class="sr">Services</h2>
+</div></section>
+
+<section class="pin" id="hall" data-s="hall" style="--h:700vh"><div class="stick">
+  <div class="beat mid" data-r="-1,.055"><h2>31 completed projects</h2><p>Walk through ten of them. The full list is at the end of the hall.</p></div>
+  <div id="cap" aria-live="off"><b></b><span></span></div>
+</div></section>
+
+<section class="solid white" id="projects">
+  <div class="wrap">
+    <h2>Borivali to Fort, station by station</h2>
+    <p class="lead">Pick a stop to see what we completed there.</p>
+    <div class="rail" id="rail" role="group" aria-label="Filter projects by area"></div>
+    <div class="plist">
+      <ul id="list"></ul>
+      <figure id="frame"><img alt="" src="img/onebkc.jpg"><figcaption></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="solid" id="clients">
+  <div class="wrap">
+    <h2>The names on our work orders</h2>
+    <div class="wall" id="wall"></div>
+  </div>
+</section>
+
+<section class="solid white" id="founder">
+  <div class="wrap fgrid">
+    <div>
+      <h2>Amarsingh Kumavat</h2>
+      <p class="role">Founder</p>
+      <p>With more than 34 years in construction, he built AP Civilworks on trust, integrity and looking after the client. He wants every space the company finishes to stand the test of time.</p>
+      <p>The company has over two decades of projects of its own: residential towers, offices, a hostel, a guest house and a corporate campus, in Mumbai, Nagothane, Vadodara and Hyderabad.</p>
+      <dl><div><dt>34+</dt><dd>years, founder</dd></div><div><dt>20+</dt><dd>years, company</dd></div><div><dt>26</dt><dd>clients</dd></div></dl>
+    </div>
+    <img src="img/founder.jpg" alt="Amarsingh Kumavat, founder of AP Civilworks" width="842" height="674" loading="lazy">
+  </div>
+</section>
+
+<section class="pin" id="studio" data-s="studio" style="--h:100vh"><div class="stick">
+  <form class="panel" id="fs">
+    <h2>Design a floor</h2>
+    <p>Choose the stone and pattern. Drag the floor to turn it.</p>
+    <fieldset><legend>Pattern</legend><div id="f-pat" class="opts"></div></fieldset>
+    <fieldset><legend>Main stone</legend><div id="f-a" class="opts sw"></div></fieldset>
+    <fieldset><legend>Second stone</legend><div id="f-b" class="opts sw"></div></fieldset>
+    <fieldset><legend>Joint</legend><div id="f-j" class="opts"></div></fieldset>
+    <a class="btn" id="fsend" target="_blank" rel="noopener" href="https://wa.me/919821114763">Send this floor on WhatsApp</a>
+  </form>
+</div></section>
+
+<section class="pin" id="last" data-s="last" style="--h:240vh"><div class="stick">
+  <div class="beat low" data-r="-1,2"><h2>The next piece is yours</h2><p>A lobby, a tower, a bathroom, a facade. Tell us what needs setting.</p></div>
+</div></section>
+
+<section class="solid" id="contact">
+  <div class="wrap cgrid">
+    <div>
+      <h2>Talk to us</h2>
+      <p class="big"><a href="tel:+919821114763">+91 98211 14763</a></p>
+      <address>C-23, Prathamesh Co-op. Hsg. Soc. Ltd., Plot No. 84,<br>Gorai-1, Borivali (W), Mumbai 400091</address>
+    </div>
+    <form id="cf">
+      <label for="c-name">Your name</label><input id="c-name" autocomplete="name">
+      <label for="c-work">Work needed</label><select id="c-work"></select>
+      <label for="c-site">Site location</label><input id="c-site" autocomplete="off">
+      <label for="c-msg">Area, stone, dates, anything useful</label><textarea id="c-msg" rows="3"></textarea>
+      <a class="btn" id="csend" target="_blank" rel="noopener" href="https://wa.me/919821114763">Open in WhatsApp</a>
+      <p class="hint">Opens WhatsApp with your message ready. You press send.</p>
+    </form>
+  </div>
+  <footer class="wrap"><img src="img/word-white.png" alt="AP Civilworks" loading="lazy"><p>Tiles, marbles and stone fixing</p></footer>
+</section>
+</main>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+<script type="module" src="ui.js"></script>
+<script type="module" src="stage.js"></script>
+</body>
+</html>
