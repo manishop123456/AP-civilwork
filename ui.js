@@ -66,7 +66,7 @@ export function current(file){$$('#nav a:not(.sub a),#fnav a').forEach(a=>a.getA
 export function go(hash,smooth){let el=null;try{el=hash&&hash.length>1?document.getElementById(decodeURIComponent(hash.slice(1))):null}catch{}if(!el)return false;
   const pin=el.dataset.at&&el.closest('.pin'),nogl=document.documentElement.classList.contains('nogl');
   const y=pin&&!nogl?pin.getBoundingClientRect().top+scrollY+ +el.dataset.at*(pin.offsetHeight-innerHeight):el.getBoundingClientRect().top+scrollY-(el.matches('.solid')?0:90);
-  keep=performance.now()+(smooth&&!calm?1500:300);scrollTo({top:Math.max(0,y),behavior:smooth&&!calm?'smooth':'instant'});return el}
+  keep=performance.now()+(smooth&&!calm?1500:300);document.querySelector('header').classList.remove('up');scrollTo({top:Math.max(0,y),behavior:smooth&&!calm?'smooth':'instant'});return el}
 
 let cleanup=null;
 /* everything one page needs. Window and media listeners share one signal, so unmount() removes them all */
