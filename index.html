@@ -3,168 +3,77 @@
 <head>
 <meta charset="utf-8">
 <title>AP Civilworks | Tile, Marble, Granite and Stone Fixing, Mumbai</title>
-<meta name="claude:search" content="Website for AP Civilworks, a tile, marble, granite and stone fixing contractor in Mumbai. Scroll through 3D scenes: the company logo built in marble and gold, the craftsmanship process from levelling to polish, six services with site photos, and a hall of ten featured projects. Includes all 31 completed projects by area, partner logos, awards, the founder and an email enquiry form.">
+<meta name="claude:search" content="Home page of AP Civilworks, a tile, marble, granite and stone fixing contractor in Mumbai. The company logo builds itself in white marble and gold in 3D, followed by a short introduction and one teaser for each page of the site: About Us, Our Services, Our Process, Our Portfolio, Our Partners and Contact Us.">
 <meta name="description" content="AP Civilworks fixes tile, marble, granite and stone for developers in Mumbai and across India. 31 completed projects for Lodha, Wadhwa, Notandas, Viceroy, Reliance and others.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#000000">
+<script>/* links to the old one-page site, such as /#services, open the page that section moved to */(h=>{const m={'#process':'process.html','#services':'services.html','#portfolio':'portfolio.html','#completed':'portfolio.html#completed','#ongoing':'portfolio.html#ongoing','#partners':'partners.html','#testimonials':'partners.html#testimonials','#achievements':'about.html#awards','#leadership':'about.html#founder','#contact':'contact.html'}[h];if(m){const[f,a]=m.split('#');location.replace(f+location.search+(a?'#'+a:''))}})(location.hash)</script>
 <script>/* colour theme: ?theme=0..4, see the top of style.css */(t=>{if(/^[1-4]$/.test(t))document.documentElement.dataset.theme=t})(new URLSearchParams(location.search).get('theme'));document.documentElement.classList.add('js')</script>
 <link rel="icon" href="img/logo-white.png">
 <link rel="preload" href="vendor/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
-<link rel="modulepreload" href="vendor/three.module.min.js"><link rel="modulepreload" href="stage.js"><link rel="modulepreload" href="logo.js"><link rel="modulepreload" href="data.js">
+<link rel="modulepreload" href="app.js"><link rel="modulepreload" href="ui.js"><link rel="modulepreload" href="data.js"><link rel="modulepreload" href="logo.js">
 </head>
 <body>
+<!-- Built by build.mjs from src/. Edit src/pages/home.html or src/layout.html, then run: node build.mjs -->
+<a class="skip" href="#main">Skip to content</a>
 <canvas id="gl" aria-hidden="true"></canvas>
 <div id="fade" aria-hidden="true"></div>
+<div id="cover" aria-hidden="true"></div>
 
 <div id="load" role="status" aria-label="Loading">
   <svg viewBox="-3 -0.1 7.4 1.8" aria-hidden="true"><path id="sw0"/><clipPath id="swc"><rect id="swr" x="-3" y="-1" width="0" height="4"/></clipPath><path id="sw1" clip-path="url(#swc)"/><defs><linearGradient id="au" x1="0" x2="1"><stop offset="0" class="m1"/><stop offset=".35" class="m2"/><stop offset=".6" class="m3"/><stop offset="1" class="m2"/></linearGradient></defs></svg>
 </div>
 
 <header>
-  <a href="#top" aria-label="AP Civilworks, home"><img class="logo" src="img/logo-white.png" alt="AP Civilworks" width="700" height="430"></a>
+  <a href="index.html" class="home" aria-label="AP Civilworks, home"><img class="logo" src="img/logo-white.webp" alt="AP Civilworks" width="320" height="166"></a>
   <button id="mb" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
   <nav id="nav" aria-label="Main">
-    <a href="#process">Our Process</a>
-    <a href="#services">Our Services</a>
-    <a href="#portfolio">Our Portfolio</a>
-    <a href="#ongoing" hidden>Ongoing Projects</a>
-    <a href="#partners">Our Partners</a>
-    <a href="#testimonials" hidden>Testimonials</a>
-    <!-- "About Us" is waiting on the client: <a href="#leadership">About Us</a> -->
-    <a href="#leadership">Leadership</a>
-    <a href="#contact" class="cta">Get in Touch</a>
+    <ul><li><a href="index.html" aria-current="page">Home</a></li>
+    <li class="dd"><a href="about.html">About Us</a><button type="button" class="dt" aria-expanded="false" aria-controls="m-about" aria-label="About Us: show sections"></button>
+    <ul class="sub" id="m-about"><li><a href="about.html#company">About the Company</a></li><li><a href="about.html#founder">Founder</a></li><li><a href="about.html#mission">Mission and Vision</a></li><li><a href="about.html#why">Why Choose AP Civilworks</a></li><li><a href="about.html#awards">Awards and Recognition</a></li><li><a href="about.html#team">Meet the Team</a></li></ul></li>
+    <li class="dd"><a href="services.html">Our Services</a><button type="button" class="dt" aria-expanded="false" aria-controls="m-services" aria-label="Our Services: show sections"></button>
+    <ul class="sub" id="m-services"><li><a href="services.html#tile">Tile installation</a></li><li><a href="services.html#marble">Marble installation</a></li><li><a href="services.html#granite">Granite and stone works</a></li><li><a href="services.html#cladding">Stone cladding</a></li><li><a href="services.html#flooring">Flooring solutions</a></li><li><a href="services.html#special">Specialised fixing works</a></li></ul></li>
+    <li><a href="process.html">Our Process</a></li>
+    <li><a href="portfolio.html">Our Portfolio</a></li>
+    <li><a href="partners.html">Our Partners</a></li>
+    <li><a href="contact.html" class="cta">Contact Us</a></li></ul>
   </nav>
 </header>
 <div id="line" aria-hidden="true"></div>
 
-<main>
+<main id="main">
 <section class="pin" id="top" data-s="hero" style="--h:380vh"><div class="stick">
-  <div class="beat low tag" data-r="-1,.2"><h1><span>Where Vision </span><span>Meets </span><span>Construction</span></h1></div>
+  <div class="beat low tag" data-r="-1,.2"><h1 tabindex="-1"><span>Where Vision </span><span>Meets </span><span>Construction</span></h1></div>
   <div class="beat left" data-r=".3,.55"><h2>Developers Raise the Building</h2><p>Lodha, L&amp;T, Reliance, Shapoorji Pallonji, Wadhwa. 26 clients have put their floors and walls in our hands.</p></div>
   <div class="beat left" data-r=".63,.86"><h2>We Set the Stone in It</h2><p>The surface people walk on, lean against and look at every day after the cranes have gone.</p></div>
 </div></section>
 
-<section class="pin" id="process" data-s="process" data-nav="process" style="--h:820vh"><div class="stick">
-  <div class="beat title" data-r="-1,.075"><h2><span>Our Craftsmanship Process</span></h2><i></i></div>
-  <div class="beat step" data-r=".11,.245"><h3>Level</h3><p>Nothing sits flat on a bad base. The screed is checked for level before a single stone comes up.</p></div>
-  <div class="beat step" data-r=".275,.425"><h3>Dry Lay</h3><p>Every piece is placed loose first, so the veins, shades and cuts are settled before the adhesive is mixed.</p></div>
-  <div class="beat step" data-r=".455,.585"><h3>Fix</h3><p>Bedded, tapped down and lined up, one after another, until the edges meet.</p></div>
-  <div class="beat step" data-r=".615,.745"><h3>Inlay</h3><p>Joints are filled. On this floor they are brass, the same gold line that runs through our logo.</p></div>
-  <div class="beat step" data-r=".775,2"><h3>Polish</h3><p>Ground and buffed until the floor gives the light back.</p></div>
-  <ol class="ticks" aria-hidden="true"><li>Level<li>Dry Lay<li>Fix<li>Inlay<li>Polish</ol>
-</div></section>
-
-<section class="pin" id="services" data-s="services" data-nav="services" style="--h:960vh"><div class="stick" id="svc">
-  <div class="beat title zoom" data-r="-1,.075"><h2><span>Our Services</span></h2><i></i></div>
-</div></section>
-
-<section class="pin" id="portfolio" data-s="hall" data-nav="portfolio" style="--h:820vh"><div class="stick">
-  <div class="beat title zoom" data-r="-1,.095"><h2><span>Our Portfolio</span></h2><i></i>
-    <h3>31 Successfully Completed Projects</h3>
-    <p>Explore a selection of 10 featured projects that showcase our craftsmanship, precision, and commitment to quality. Discover our complete project portfolio at the end of this section.</p></div>
-  <div id="cap" aria-live="off"><b></b><span></span></div>
-</div></section>
-
-<section class="solid stone" id="completed" data-nav="portfolio">
+<section class="solid" id="intro">
   <div class="wrap">
-    <h2>Completed Projects</h2>
-    <p class="lead">Borivali to Fort, station by station. Pick a stop to see what we completed there.</p>
-    <div class="rail" id="rail" role="group" aria-label="Filter projects by area"></div>
-    <div class="plist">
-      <ul id="list"></ul>
-      <figure id="frame"><img alt="" src="img/evara.jpg" loading="lazy"><figcaption></figcaption><div class="thumbs"></div></figure>
-    </div>
-  </div>
-</section>
-
-<section class="solid" id="ongoing" data-nav="ongoing">
-  <div class="wrap"><h2>Ongoing Projects</h2><p class="lead">Currently under execution.</p><ul class="going"></ul></div>
-</section>
-
-<section class="solid slab" id="partners" data-nav="partners">
-  <div class="wrap">
-    <h2>Our Esteemed Partners</h2>
-    <p class="lead">Builders and Developers We Have Worked With</p>
-    <ul class="tiles best"></ul>
-    <ul class="tiles better"></ul>
-  </div>
-  <div class="belt"></div>
-</section>
-
-<section class="solid stone" id="testimonials" data-nav="testimonials">
-  <div class="wrap"><h2>Client Testimonials</h2>
-    <ul class="quotes" tabindex="0" aria-label="Client testimonials"></ul>
-    <div class="qnav"><button type="button" class="btn line" data-d="-1">Previous</button><button type="button" class="btn line" data-d="1">Next</button></div></div>
-</section>
-
-<section class="solid" id="achievements" data-nav="achievements">
-  <div class="wrap">
-    <h2>Our Achievements</h2>
-    <dl class="counts">
-      <div><dt>Projects completed</dt><dd data-n="31">31</dd></div>
-      <div><dt>Clients</dt><dd data-n="26">26</dd></div>
-      <div><dt>Years of experience, founder</dt><dd data-n="34" data-x="+">34+</dd></div>
-      <div><dt>Cities: Mumbai, Nagothane, Vadodara, Hyderabad</dt><dd data-n="4">4</dd></div>
-    </dl>
-    <h3 class="sub">Awards and Recognition</h3>
-    <ol class="time" id="time"></ol>
-    <ul class="awards" id="awards"></ul>
-  </div>
-</section>
-
-<section class="solid stone" id="leadership" data-nav="leadership">
-  <div class="wrap lead-in">
-    <div class="bust"><img src="img/founder.webp" data-founder-alt alt="" width="842" height="674" loading="lazy"></div>
-    <div class="bio">
-      <div><p class="role">Founder</p><h2 data-founder></h2></div>
-      <div>
-      <p>With more than 34 years in construction, he built AP Civilworks on trust, integrity and looking after the client. He wants every space the company finishes to stand the test of time.</p>
-      <p>The company has over two decades of projects of its own: residential towers, offices, a hostel, a guest house and a corporate campus, in Mumbai, Nagothane, Vadodara and Hyderabad.</p>
-      </div>
-    </div>
+    <h2>Tile, Marble, Granite and Stone Fixing</h2>
+    <p class="lead">AP Civilworks fixes tile, marble, granite and stone for developers in Mumbai and across India, with over two decades of experience behind every floor and wall.</p>
+    <ul class="teasers">
+      <li><h3><a href="about.html">About Us</a></h3><p>The company, its founder, our mission, our awards and the team on site.</p></li>
+      <li><h3><a href="services.html">Our Services</a></h3><p>Tile, marble, granite, stone cladding, flooring and specialised fixing works.</p></li>
+      <li><h3><a href="process.html">Our Process</a></h3><p>Level, Dry Lay, Fix, Inlay and Polish: how a floor goes down, one stage at a time.</p></li>
+      <li><h3><a href="portfolio.html">Our Portfolio</a></h3><p>31 completed projects, from Borivali to Fort and beyond Mumbai.</p></li>
+      <li><h3><a href="partners.html">Our Partners</a></h3><p>26 builders and developers, including Lodha, L&amp;T, Reliance and Shapoorji Pallonji.</p></li>
+      <li><h3><a href="contact.html">Contact Us</a></h3><p>Tell us what needs setting and where, and we will reply by email.</p></li>
+    </ul>
   </div>
 </section>
 
 <section class="pin" id="last" data-s="last" style="--h:240vh"><div class="stick">
-  <div class="beat low" data-r="-1,2"><h2>The Next Piece Is Yours</h2><p>A lobby, a tower, a bathroom, a facade. Tell us what needs setting.</p></div>
+  <div class="beat low" data-r="-1,2"><h2>The Next Piece Is Yours</h2><p>A lobby, a tower, a bathroom, a facade. Tell us what needs setting.</p><a class="btn" href="contact.html">Contact Us</a></div>
 </div></section>
-
-<section class="solid" id="contact" data-nav="contact">
-  <div class="wrap">
-    <h2>Get in Touch</h2>
-    <p class="lead">Tell us what needs setting and where, and we will reply by email.</p>
-    <div class="cgrid">
-      <div class="reach">
-        <h3>Email</h3>
-        <p class="big"><a data-email href="mailto:apcivilwork@gmail.com">apcivilwork@gmail.com</a></p>
-        <button type="button" class="btn line" id="copy">Copy Email</button>
-        <h3>Office</h3>
-        <address>C-23, Prathamesh Co-op. Hsg. Soc. Ltd., Plot No. 84,<br>Gorai-1, Borivali (W), Mumbai 400091</address>
-        <div data-if="HOURS"><h3>Office Hours</h3><p></p></div>
-        <div data-if="PHONE"><h3>Phone</h3><p></p></div>
-      </div>
-      <form id="cf" class="stone" novalidate>
-        <div class="f"><label for="c-name">Full Name</label><input id="c-name" name="name" autocomplete="name" required aria-describedby="e-name"><p class="err" id="e-name"></p></div>
-        <div class="f"><label for="c-company">Company <small>(optional)</small></label><input id="c-company" name="company" autocomplete="organization"></div>
-        <div class="f"><label for="c-email">Email</label><input id="c-email" name="email" type="email" autocomplete="email" required aria-describedby="e-email"><p class="err" id="e-email"></p></div>
-        <div class="f"><label for="c-phone">Phone <small>(optional)</small></label><input id="c-phone" name="phone" type="tel" autocomplete="tel"></div>
-        <div class="f"><label for="c-service">Service Needed <small>(optional)</small></label><select id="c-service" name="service"></select></div>
-        <div class="f"><label for="c-site">Site Location <small>(optional)</small></label><input id="c-site" name="site" autocomplete="off"></div>
-        <div class="f all"><label for="c-msg">Project Description</label><textarea id="c-msg" name="message" rows="5" required aria-describedby="e-msg"></textarea><p class="err" id="e-msg"></p></div>
-        <div class="hp" aria-hidden="true"><label for="c-web">Leave this empty</label><input id="c-web" name="botcheck" tabindex="-1" autocomplete="off"></div>
-        <div class="f all send"><button class="btn" id="send">Send Enquiry</button><p id="said" role="status"></p></div>
-      </form>
-    </div>
-  </div>
-</section>
 </main>
 
 <footer class="solid">
   <div class="wrap foot">
-    <a href="#top" aria-label="AP Civilworks, back to top"><img class="logo" src="img/logo-white.png" alt="AP Civilworks" width="700" height="430" loading="lazy"></a>
-    <nav id="fnav" aria-label="Footer"></nav>
+    <a href="index.html" aria-label="AP Civilworks, home"><img class="logo" src="img/logo-white.webp" alt="AP Civilworks" width="320" height="166" loading="lazy"></a>
+    <nav id="fnav" aria-label="Footer"><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li><li><a href="services.html">Our Services</a></li><li><a href="process.html">Our Process</a></li><li><a href="portfolio.html">Our Portfolio</a></li><li><a href="partners.html">Our Partners</a></li><li><a href="contact.html">Contact Us</a></li></ul></nav>
     <div><a data-email href="mailto:apcivilwork@gmail.com">apcivilwork@gmail.com</a>
       <address>C-23, Prathamesh Co-op. Hsg. Soc. Ltd., Plot No. 84, Gorai-1, Borivali (W), Mumbai 400091</address>
       <div data-if="GSTIN">GSTIN <p></p></div></div>
@@ -174,7 +83,6 @@
 
 <dialog id="box" aria-label="Photo"><figure><img alt=""><figcaption></figcaption></figure>
   <button type="button" data-d="-1">Previous</button><button type="button" data-d="1">Next</button><button type="button" data-d="0">Close</button></dialog>
-<script type="module" src="ui.js"></script>
-<script type="module" src="stage.js"></script>
+<script type="module" src="app.js"></script>
 </body>
 </html>

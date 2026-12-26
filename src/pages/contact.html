@@ -1,0 +1,39 @@
+---
+title: Contact Us | AP Civilworks
+description: Send AP Civilworks an enquiry by email: apcivilwork@gmail.com. Office at Gorai-1, Borivali (W), Mumbai 400091.
+search: Contact page of AP Civilworks. In 3D, the last tile drops into a finished floor, then an enquiry form that sends to apcivilwork@gmail.com, the email address and the office address in Borivali, Mumbai.
+---
+<main id="main">
+<section class="pin" id="last" data-s="last" style="--h:200vh"><div class="stick">
+  <div class="beat low" data-r="-1,2"><h1 tabindex="-1">The Next Piece Is Yours</h1><p>A lobby, a tower, a bathroom, a facade. Tell us what needs setting.</p></div>
+</div></section>
+
+<section class="solid" id="contact">
+  <div class="wrap">
+    <h2>Get in Touch</h2>
+    <p class="lead">Tell us what needs setting and where, and we will reply by email.</p>
+    <div class="cgrid">
+      <div class="reach">
+        <h3>Email</h3>
+        <p class="big"><a data-email href="mailto:apcivilwork@gmail.com">apcivilwork@gmail.com</a></p>
+        <button type="button" class="btn line" id="copy">Copy Email</button>
+        <h3>Office</h3>
+        <address>C-23, Prathamesh Co-op. Hsg. Soc. Ltd., Plot No. 84,<br>Gorai-1, Borivali (W), Mumbai 400091</address>
+        <div data-if="HOURS"><h3>Office Hours</h3><p></p></div>
+        <div data-if="PHONE"><h3>Phone</h3><p></p></div>
+      </div>
+      <form id="cf" class="stone" novalidate>
+        <div class="f"><label for="c-name">Full Name</label><input id="c-name" name="name" autocomplete="name" required aria-describedby="e-name"><p class="err" id="e-name"></p></div>
+        <div class="f"><label for="c-company">Company <small>(optional)</small></label><input id="c-company" name="company" autocomplete="organization"></div>
+        <div class="f"><label for="c-email">Email</label><input id="c-email" name="email" type="email" autocomplete="email" required aria-describedby="e-email"><p class="err" id="e-email"></p></div>
+        <div class="f"><label for="c-phone">Phone <small>(optional)</small></label><input id="c-phone" name="phone" type="tel" autocomplete="tel"></div>
+        <div class="f"><label for="c-service">Service Needed <small>(optional)</small></label><select id="c-service" name="service"></select></div>
+        <div class="f"><label for="c-site">Site Location <small>(optional)</small></label><input id="c-site" name="site" autocomplete="off"></div>
+        <div class="f all"><label for="c-msg">Project Description</label><textarea id="c-msg" name="message" rows="5" required aria-describedby="e-msg"></textarea><p class="err" id="e-msg"></p></div>
+        <div class="hp" aria-hidden="true"><label for="c-web">Leave this empty</label><input id="c-web" name="botcheck" tabindex="-1" autocomplete="off"></div>
+        <div class="f all send"><button class="btn" id="send">Send Enquiry</button><p id="said" role="status"></p></div>
+      </form>
+    </div>
+  </div>
+</section>
+</main>

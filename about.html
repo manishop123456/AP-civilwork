@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>About Us | AP Civilworks</title>
+<meta name="claude:search" content="About page of AP Civilworks. A slow 3D camera move along the company logo in white marble, then six sections: About the Company, Founder, Mission and Vision, Why Choose AP Civilworks, Awards and Recognition with counters and award photos, and Meet the Team with photos of the crew on site.">
+<meta name="description" content="AP Civilworks: over two decades of tile, marble and stone fixing on residential, commercial and industrial projects. The company, its founder, mission and vision, awards and the team on site.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#000000">
+
+<script>/* colour theme: ?theme=0..4, see the top of style.css */(t=>{if(/^[1-4]$/.test(t))document.documentElement.dataset.theme=t})(new URLSearchParams(location.search).get('theme'));document.documentElement.classList.add('js')</script>
+<link rel="icon" href="img/logo-white.png">
+<link rel="preload" href="vendor/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+<link rel="modulepreload" href="app.js"><link rel="modulepreload" href="ui.js"><link rel="modulepreload" href="data.js"><link rel="modulepreload" href="logo.js">
+</head>
+<body>
+<!-- Built by build.mjs from src/. Edit src/pages/about.html or src/layout.html, then run: node build.mjs -->
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="fade" aria-hidden="true"></div>
+<div id="cover" aria-hidden="true"></div>
+
+<div id="load" role="status" aria-label="Loading">
+  <svg viewBox="-3 -0.1 7.4 1.8" aria-hidden="true"><path id="sw0"/><clipPath id="swc"><rect id="swr" x="-3" y="-1" width="0" height="4"/></clipPath><path id="sw1" clip-path="url(#swc)"/><defs><linearGradient id="au" x1="0" x2="1"><stop offset="0" class="m1"/><stop offset=".35" class="m2"/><stop offset=".6" class="m3"/><stop offset="1" class="m2"/></linearGradient></defs></svg>
+</div>
+
+<header>
+  <a href="index.html" class="home" aria-label="AP Civilworks, home"><img class="logo" src="img/logo-white.webp" alt="AP Civilworks" width="320" height="166"></a>
+  <button id="mb" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main">
+    <ul><li><a href="index.html">Home</a></li>
+    <li class="dd"><a href="about.html" aria-current="page">About Us</a><button type="button" class="dt" aria-expanded="false" aria-controls="m-about" aria-label="About Us: show sections"></button>
+    <ul class="sub" id="m-about"><li><a href="about.html#company">About the Company</a></li><li><a href="about.html#founder">Founder</a></li><li><a href="about.html#mission">Mission and Vision</a></li><li><a href="about.html#why">Why Choose AP Civilworks</a></li><li><a href="about.html#awards">Awards and Recognition</a></li><li><a href="about.html#team">Meet the Team</a></li></ul></li>
+    <li class="dd"><a href="services.html">Our Services</a><button type="button" class="dt" aria-expanded="false" aria-controls="m-services" aria-label="Our Services: show sections"></button>
+    <ul class="sub" id="m-services"><li><a href="services.html#tile">Tile installation</a></li><li><a href="services.html#marble">Marble installation</a></li><li><a href="services.html#granite">Granite and stone works</a></li><li><a href="services.html#cladding">Stone cladding</a></li><li><a href="services.html#flooring">Flooring solutions</a></li><li><a href="services.html#special">Specialised fixing works</a></li></ul></li>
+    <li><a href="process.html">Our Process</a></li>
+    <li><a href="portfolio.html">Our Portfolio</a></li>
+    <li><a href="partners.html">Our Partners</a></li>
+    <li><a href="contact.html" class="cta">Contact Us</a></li></ul>
+  </nav>
+</header>
+<div id="line" aria-hidden="true"></div>
+
+<main id="main">
+<section class="pin" id="about-top" data-s="about" style="--h:300vh"><div class="stick">
+  <div class="beat title zoom" data-r="-1,.32"><h1 tabindex="-1"><span>About Us</span></h1><i></i></div>
+  <div class="beat left" data-r=".44,2"><h2>We Don't Just Build Structures</h2><p>We build lasting relationships.</p></div>
+</div></section>
+
+<section class="solid" id="company">
+  <div class="wrap split">
+    <h2>About the Company</h2>
+    <div>
+      <p class="lead">AP Civilworks works on residential and commercial projects, industrial construction, interiors, renovation and infrastructure. Our trade is tile, marble and stone fixing.</p>
+      <p>Over two decades of experience, with a focus on quality workmanship, timely execution and reliable solutions.</p>
+      <blockquote class="pull">“We don't just build structures. We build lasting relationships.”</blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="solid stone" id="founder">
+  <div class="wrap lead-in">
+    <div class="bust"><img src="img/founder.webp" data-founder-alt alt="" width="842" height="674" loading="lazy"></div>
+    <div class="bio">
+      <div><p class="role">Founder</p><h2 data-founder></h2></div>
+      <div>
+      <p>With more than 34 years in construction, he built AP Civilworks on trust, integrity and looking after the client. He wants every space the company finishes to stand the test of time.</p>
+      <p>The company has over two decades of projects of its own: residential towers, offices, a hostel, a guest house and a corporate campus, in Mumbai, Nagothane, Vadodara and Hyderabad.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="solid" id="mission">
+  <div class="wrap">
+    <h2>Mission and Vision</h2>
+    <div class="mv">
+      <div><h3>Mission</h3><p>To deliver high-quality, reliable and cost-effective construction solutions through professional workmanship, transparency and customer satisfaction.</p></div>
+      <div><h3>Vision</h3><p>To become a trusted name in India's construction industry by delivering innovative, sustainable and high-quality projects that create lasting value.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="solid slab" id="why">
+  <div class="wrap">
+    <h2>Why Choose AP Civilworks</h2>
+    <ol class="why">
+      <li><b>20+ Years of Experience</b></li>
+      <li><b>Quality Workmanship</b></li>
+      <li><b>Complete Solutions</b><span>Civil work, interiors and renovation</span></li>
+      <li><b>Timely Execution</b></li>
+      <li><b>Trust and Transparency</b></li>
+      <li><b>Pan-India Reach</b></li>
+    </ol>
+  </div>
+</section>
+
+<section class="solid" id="awards">
+  <div class="wrap">
+    <h2>Awards and Recognition</h2>
+    <dl class="counts">
+      <div><dt>Projects completed</dt><dd data-n="31">31</dd></div>
+      <div><dt>Clients</dt><dd data-n="26">26</dd></div>
+      <div><dt>Years of experience, founder</dt><dd data-n="34" data-x="+">34+</dd></div>
+      <div><dt>Cities: Mumbai, Nagothane, Vadodara, Hyderabad</dt><dd data-n="4">4</dd></div>
+    </dl>
+    <ol class="time" id="time"></ol>
+    <ul class="awards" id="awardpics"></ul>
+  </div>
+</section>
+
+<section class="solid stone" id="team">
+  <div class="wrap">
+    <h2>Meet the Team</h2>
+    <figure class="crew">
+      <ul class="gal" id="crew"></ul>
+      <figcaption>The AP Civilworks team on site</figcaption>
+    </figure>
+    <ul class="people" id="people"></ul>
+  </div>
+</section>
+</main>
+
+<footer class="solid">
+  <div class="wrap foot">
+    <a href="index.html" aria-label="AP Civilworks, home"><img class="logo" src="img/logo-white.webp" alt="AP Civilworks" width="320" height="166" loading="lazy"></a>
+    <nav id="fnav" aria-label="Footer"><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li><li><a href="services.html">Our Services</a></li><li><a href="process.html">Our Process</a></li><li><a href="portfolio.html">Our Portfolio</a></li><li><a href="partners.html">Our Partners</a></li><li><a href="contact.html">Contact Us</a></li></ul></nav>
+    <div><a data-email href="mailto:apcivilwork@gmail.com">apcivilwork@gmail.com</a>
+      <address>C-23, Prathamesh Co-op. Hsg. Soc. Ltd., Plot No. 84, Gorai-1, Borivali (W), Mumbai 400091</address>
+      <div data-if="GSTIN">GSTIN <p></p></div></div>
+    <p class="copy">© <span id="yr">2026</span> AP Civilworks</p>
+  </div>
+</footer>
+
+<dialog id="box" aria-label="Photo"><figure><img alt=""><figcaption></figcaption></figure>
+  <button type="button" data-d="-1">Previous</button><button type="button" data-d="1">Next</button><button type="button" data-d="0">Close</button></dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>

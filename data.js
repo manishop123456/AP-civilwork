@@ -11,8 +11,9 @@ export const FOUNDER = 'Amar Singh Kumawat';
 export const PHONE = '';
 export const GSTIN = '';
 export const HOURS = '';
-// Marble on the 3D logo: 'portoro' (black with gold veins) or 'makrana' (white).
-export const LOGO_STONE = 'portoro';
+// Marble on the 3D logo: 'makrana' (white, as in the client's logo) or 'portoro' (black with gold veins).
+// The light themes always use the dark stone, as white would disappear into the page.
+export const LOGO_STONE = 'makrana';
 
 // Completed projects: id (photo is img/<id>.jpg), name, developer, area, stop on the line
 export const PROJECTS = [
@@ -47,6 +48,9 @@ export const PROJECTS = [
 ["seamount", "Sea Mount", "Lodha Developers", "", "Other sites"],
 ["imperial", "Imperial Heights", "Radius Developers", "", "Other sites"],
 ["somaiya", "Somaiya Hostel", "Mehta Jaising Builders", "", "Other sites"]];
+// Projects whose only photos carry a property-portal watermark. Their row shows a marble name tile instead.
+// When a clean photo arrives, save it as img/<id>.jpg and take the id out of this list.
+export const NO_PHOTO = ["alora", "zinnia", "ibsnor"];
 // The ten projects in the 3D hall
 export const HALL = ["tagore", "ncp", "suntecity", "verve", "evara", "luma", "savana", "south25", "casapali", "signature"];
 // More photos of one project, shown when its row is opened: img/<id>/<n>.webp and a small <n>-s.webp
@@ -82,7 +86,7 @@ export const CLIENTS = [
 {name:"Patel Engineering Ltd.",tier:"better",logo:"patel-engineering-ltd",w:394,h:208,s:47},
 {name:"Zeus Housing Company",tier:"better"},
 {name:"Mayur Farms, Karjat",tier:"good"},
-{name:"Marwah Steels Pvt. Ltd.",tier:"good",logo:"marwah-steels-pvt-ltd",w:640,h:153,s:70},
+{name:"Marwah Steels Pvt. Ltd.",tier:"good"}, // name in type until the client sends an official logo
 {name:"Sumer Group",tier:"good"},
 {name:"Prince Care Realty",tier:"good",logo:"prince-care-realty",w:259,h:74,s:64},
 {name:"Larsen & Toubro Limited",tier:"good",logo:"larsen-and-toubro-limited",w:225,h:225,s:34},
@@ -118,3 +122,22 @@ export const AWARD_PHOTOS = [
 ['key-contributor-2025','The Key Contributor Award trophy, August 2025'],
 ['quality-champion-2023','Quality Champion of the Month certificate, August 2023'],
 ['team','The AP Civilworks site team with their certificates']];
+
+// Meet the Team (About Us). Photos from the client's MORE PHOTOS folder, 24 Dec. Files in img/team/ (-s is the small version).
+// The site in them is still under construction: it stays out of ONGOING until the client names it.
+export const TEAM_PHOTOS = [
+['crew','The AP Civilworks crew in hard hats, lined up across a paved courtyard at a building site'],
+['crew-close','Ten members of the AP Civilworks crew in hard hats and safety vests on site'],
+['crew-four','A closer view of AP Civilworks crew members in hard hats on site']];
+// Names and roles under the team photos. Left empty until the client sends them.
+// {name: 'Full name', role: 'Role'},
+export const TEAM = [];
+
+// Finished floors and walls from recent sites (Our Services). Files in img/sites/.
+// Not named, and not yet confirmed as AP Civilworks' own work: ask the client before naming a project or claiming the work.
+export const SITE_PHOTOS = [
+['tiled-room','Room floored in large grey tiles laid in a staggered pattern'],
+['lift-lobby','Lift lobby and corridor in pale large-format floor tiles'],
+['corridor','Corridor in pale floor tiles, joints running straight to the window'],
+['panelled-lobby','Wood-panelled lobby with a stone-look tiled floor'],
+['feature-wall','Lit feature wall in carved stone above a tiled floor']];

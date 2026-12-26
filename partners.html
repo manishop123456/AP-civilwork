@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Our Partners | AP Civilworks</title>
+<meta name="claude:search" content="Partners page of AP Civilworks. A 3D stone wall assembles course by course, then the logos of all 26 builders and developers the company has worked with, in three tiers.">
+<meta name="description" content="The 26 builders and developers AP Civilworks has worked with, including Lodha, The Wadhwa Group, Notandas Realty, Viceroy Properties, Reliance, Shapoorji Pallonji and L&amp;T.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#000000">
+
+<script>/* colour theme: ?theme=0..4, see the top of style.css */(t=>{if(/^[1-4]$/.test(t))document.documentElement.dataset.theme=t})(new URLSearchParams(location.search).get('theme'));document.documentElement.classList.add('js')</script>
+<link rel="icon" href="img/logo-white.png">
+<link rel="preload" href="vendor/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+<link rel="modulepreload" href="app.js"><link rel="modulepreload" href="ui.js"><link rel="modulepreload" href="data.js"><link rel="modulepreload" href="logo.js">
+</head>
+<body>
+<!-- Built by build.mjs from src/. Edit src/pages/partners.html or src/layout.html, then run: node build.mjs -->
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="fade" aria-hidden="true"></div>
+<div id="cover" aria-hidden="true"></div>
+
+<div id="load" role="status" aria-label="Loading">
+  <svg viewBox="-3 -0.1 7.4 1.8" aria-hidden="true"><path id="sw0"/><clipPath id="swc"><rect id="swr" x="-3" y="-1" width="0" height="4"/></clipPath><path id="sw1" clip-path="url(#swc)"/><defs><linearGradient id="au" x1="0" x2="1"><stop offset="0" class="m1"/><stop offset=".35" class="m2"/><stop offset=".6" class="m3"/><stop offset="1" class="m2"/></linearGradient></defs></svg>
+</div>
+
+<header>
+  <a href="index.html" class="home" aria-label="AP Civilworks, home"><img class="logo" src="img/logo-white.webp" alt="AP Civilworks" width="320" height="166"></a>
+  <button id="mb" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main">
+    <ul><li><a href="index.html">Home</a></li>
+    <li class="dd"><a href="about.html">About Us</a><button type="button" class="dt" aria-expanded="false" aria-controls="m-about" aria-label="About Us: show sections"></button>
+    <ul class="sub" id="m-about"><li><a href="about.html#company">About the Company</a></li><li><a href="about.html#founder">Founder</a></li><li><a href="about.html#mission">Mission and Vision</a></li><li><a href="about.html#why">Why Choose AP Civilworks</a></li><li><a href="about.html#awards">Awards and Recognition</a></li><li><a href="about.html#team">Meet the Team</a></li></ul></li>
+    <li class="dd"><a href="services.html">Our Services</a><button type="button" class="dt" aria-expanded="false" aria-controls="m-services" aria-label="Our Services: show sections"></button>
+    <ul class="sub" id="m-services"><li><a href="services.html#tile">Tile installation</a></li><li><a href="services.html#marble">Marble installation</a></li><li><a href="services.html#granite">Granite and stone works</a></li><li><a href="services.html#cladding">Stone cladding</a></li><li><a href="services.html#flooring">Flooring solutions</a></li><li><a href="services.html#special">Specialised fixing works</a></li></ul></li>
+    <li><a href="process.html">Our Process</a></li>
+    <li><a href="portfolio.html">Our Portfolio</a></li>
+    <li><a href="partners.html" aria-current="page">Our Partners</a></li>
+    <li><a href="contact.html" class="cta">Contact Us</a></li></ul>
+  </nav>
+</header>
+<div id="line" aria-hidden="true"></div>
+
+<main id="main">
+<section class="pin" id="wall" data-s="wall" style="--h:300vh"><div class="stick">
+  <div class="beat title zoom" data-r="-1,.2"><h1 tabindex="-1"><span>Our Partners</span></h1><i></i></div>
+  <div class="beat left" data-r=".42,2"><h2>Developers Raise the Building</h2><p>Lodha, L&amp;T, Reliance, Shapoorji Pallonji, Wadhwa. 26 clients have put their floors and walls in our hands.</p></div>
+</div></section>
+
+<section class="solid slab" id="partners">
+  <div class="wrap">
+    <h2>Our Esteemed Partners</h2>
+    <p class="lead">Builders and Developers We Have Worked With</p>
+    <ul class="tiles best"></ul>
+    <ul class="tiles better"></ul>
+  </div>
+  <div class="belt"></div>
+</section>
+
+<section class="solid stone" id="testimonials">
+  <div class="wrap"><h2>Client Testimonials</h2>
+    <ul class="quotes" tabindex="0" aria-label="Client testimonials"></ul>
+    <div class="qnav"><button type="button" class="btn line" data-d="-1">Previous</button><button type="button" class="btn line" data-d="1">Next</button></div></div>
+</section>
+</main>
+
+<footer class="solid">
+  <div class="wrap foot">
+    <a href="index.html" aria-label="AP Civilworks, home"><img class="logo" src="img/logo-white.webp" alt="AP Civilworks" width="320" height="166" loading="lazy"></a>
+    <nav id="fnav" aria-label="Footer"><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li><li><a href="services.html">Our Services</a></li><li><a href="process.html">Our Process</a></li><li><a href="portfolio.html">Our Portfolio</a></li><li><a href="partners.html">Our Partners</a></li><li><a href="contact.html">Contact Us</a></li></ul></nav>
+    <div><a data-email href="mailto:apcivilwork@gmail.com">apcivilwork@gmail.com</a>
+      <address>C-23, Prathamesh Co-op. Hsg. Soc. Ltd., Plot No. 84, Gorai-1, Borivali (W), Mumbai 400091</address>
+      <div data-if="GSTIN">GSTIN <p></p></div></div>
+    <p class="copy">© <span id="yr">2026</span> AP Civilworks</p>
+  </div>
+</footer>
+
+<dialog id="box" aria-label="Photo"><figure><img alt=""><figcaption></figcaption></figure>
+  <button type="button" data-d="-1">Previous</button><button type="button" data-d="1">Next</button><button type="button" data-d="0">Close</button></dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>
