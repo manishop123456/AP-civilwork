@@ -1,20 +1,18 @@
-# AP Civilworks website
+# APCIVILWORKS website
 
-Static site with seven pages: Home, About Us, Services, Process, Portfolio, Partners, Contact. Upload the folder to any host (on Hostinger: `public_html`). `checks/`, `src/` and `build.mjs` do not need uploading.
+Static site: Home, About Us, Services, Process, Completed Projects, Ongoing Projects, Clients, Contact, Privacy Policy and Terms. Upload the folder to any host (on Hostinger: `public_html`). `checks/`, `src/` and `build.mjs` do not need uploading.
 
 ## Pages
-The seven root `.html` files are generated. Edit `src/layout.html` (header, menu, footer, shared head) or `src/pages/<page>.html`, then run `node build.mjs`. The menu, its About and Services dropdowns and the footer links are written by `build.mjs` (the `PAGES` list).
+The root `.html` files are generated (`portfolio.html` and `partners.html` only forward old links). Edit `src/layout.html` (header, menu, footer, shared head) or `src/pages/<page>.html`, then run `node build.mjs`. The menu, its About and Services dropdowns and the footer links are written by `build.mjs` (the `PAGES` list).
 To run it locally: `npx serve` in this folder (opening index.html directly will not work, browsers block modules on file://).
 
 ## Editing
-- `data.js`: email, form key, founder name, projects, partners, testimonials, ongoing projects, services, awards. Edit text here.
-  - `FORM_KEY`: Web3Forms access key for the enquiry address. While empty, the form opens the visitor's email app.
-  - `ONGOING`, `TESTIMONIALS`: their sections and menu entries appear once the list has an entry.
-  - `PHONE`, `GSTIN`, `HOURS`: shown only when filled in.
-  - `LOGO_STONE`: `makrana` (white marble, default) or `portoro` on the 3D logo.
-  - `NO_PHOTO`: projects shown with a marble name tile instead of a photo.
-  - `TEAM_PHOTOS`, `TEAM`: Meet the Team photos, and names/roles (cards appear once `TEAM` has entries). `SITE_PHOTOS`: the site gallery on Services.
-  - `HALL`: the ten projects in the 3D hall.
+- `data.js`: all the content. Edit text here.
+  - `WHATSAPP`: the number the enquiry form opens (country code first). `EMAIL`, `FOUNDER`.
+  - `PROJECTS`: completed projects, in the order of the company profile. The 3D hall follows it. `ONGOING`: ongoing projects.
+  - `NO_PHOTO`: projects shown with a marble name tile until a clean photo arrives.
+  - `CLIENTS`, `SERVICES`, `AWARDS`, `TEAM_PHOTOS`, `SITE_PHOTOS`. `TESTIMONIALS`: its section appears once the list has an entry.
+- The numbers on Home and About Us (120+, 34+) are in `COUNTS` in `build.mjs`. Ongoing projects and clients are counted from `data.js`: run `node build.mjs` after changing those lists.
 - `img/<id>.jpg`: project photos. `img/team/`, `img/sites/`: WebP, 1800 px max. Replace a file with the same name to swap a photo.
 - `img/clients/`: partner logos. `img/service/`: service photos. `img/awards/`, `img/tagore/`: galleries (`-s` is the small version).
 

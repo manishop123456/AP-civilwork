@@ -1,16 +1,15 @@
-import {EMAIL,FORM_KEY,FOUNDER,PHONE,GSTIN,HOURS,PROJECTS,GALLERY,ONGOING,CLIENTS,TESTIMONIALS,SERVICES,AWARDS,AWARD_PHOTOS,NO_PHOTO,TEAM_PHOTOS,TEAM,SITE_PHOTOS} from './data.js';
+import {BRAND,EMAIL,WHATSAPP,FOUNDER,PROJECTS,STOPS,GALLERY,ONGOING,CLIENTS,TESTIMONIALS,SERVICES,AWARDS,NO_PHOTO,TEAM_PHOTOS,SITE_PHOTOS} from './data.js';
 import {SVC,at} from './timing.js';
 import L from './logo.js';
 const $=q=>document.querySelector(q), $$=(q,r=document)=>[...r.querySelectorAll(q)];
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches, line=a=>a.filter(Boolean).join(', ');
 const css=getComputedStyle(document.documentElement), light=css.colorScheme=='light', q=new URLSearchParams(location.search);
-const small=matchMedia('(max-width:820px)'), wide=matchMedia('(min-width:1121px)');
+const small=matchMedia('(max-width:820px)'), wide=matchMedia('(min-width:1281px)');
 
 /* text that lives in data.js, for the part of the page given */
-const fill=r=>{$$('[data-founder]',r).forEach(e=>e.textContent=FOUNDER);$$('[data-founder-alt]',r).forEach(e=>e.alt=`${FOUNDER}, founder of AP Civilworks`);
-  $$('[data-email]',r).forEach(e=>{e.textContent=EMAIL;e.href='mailto:'+EMAIL});
-  $$('[data-if]',r).forEach(e=>{const v={PHONE,GSTIN,HOURS}[e.dataset.if];v?e.querySelector('p').textContent=v:e.remove()})};
+const fill=r=>{$$('[data-founder]',r).forEach(e=>e.textContent=FOUNDER);$$('[data-founder-alt]',r).forEach(e=>e.alt=`${FOUNDER}, founder of ${BRAND}`);
+  $$('[data-email]',r).forEach(e=>{e.textContent=EMAIL;e.href='mailto:'+EMAIL});};
 
 /* full-screen photos */
 const box=$('#box');let set=[],at0=0;
@@ -76,7 +75,7 @@ export function mount(main){unmount();
   fill(main);solids=[...$$('.solid',main),$('footer')];
 
   /* sections that wait for content are removed */
-  if(!ONGOING.length)m('#ongoing')?.remove();if(!TESTIMONIALS.length)m('#testimonials')?.remove();
+  if(!TESTIMONIALS.length)m('#testimonials')?.remove();
 
   /* services: per service the text, then the photo once the stones have built and settled (timing in timing.js).
      data-r: in from, in to, out to, out from (section progress) */
@@ -88,11 +87,10 @@ export function mount(main){unmount();
   const sel=m('#c-service');if(sel)sel.innerHTML='<option value="">Choose a service</option>'+[...SERVICES.map(s=>s[0]),'Other'].map(s=>`<option>${esc(s)}</option>`).join('');
   gallery(m('#sitepics'),'sites',SITE_PHOTOS);
   gallery(m('#crew'),'team',TEAM_PHOTOS);
-  const ppl=m('#people');if(ppl){ppl.innerHTML=TEAM.map(t=>`<li><b>${esc(t.name)}</b><span>${esc(t.role||'')}</span></li>`).join('');ppl.hidden=!TEAM.length}
 
   /* completed projects */
   const frame=m('#frame'),list=m('#list');
-  if(frame){const stops=[...new Set(PROJECTS.map(p=>p[4]))];let stop='All',shown;const plist=m('.plist'),thumbs=frame.querySelector('.thumbs'),im=frame.querySelector('img'),nt=frame.querySelector('.ntile');
+  if(frame){const stops=STOPS;let stop='All',shown;const plist=m('.plist'),thumbs=frame.querySelector('.thumbs'),im=frame.querySelector('img'),nt=frame.querySelector('.ntile');
     m('#rail').innerHTML=['All',...stops].map(s=>`<button type="button" aria-pressed="${s=='All'}" class="${/Beyond|Other|All/.test(s)?'off':''}" data-k="${s}">${s=='All'?'All '+PROJECTS.length:s}</button>`).join('');
     const show=id=>{const p=PROJECTS.find(p=>p[0]==id),g=GALLERY[id],none=NO_PHOTO.includes(id);
       if(shown!=id){shown=id;im.hidden=none;nt.hidden=!none;if(none)nt.firstChild.textContent=p[1];else{im.src=`img/${id}.jpg`;im.alt=line([p[1],p[3]||p[2]])}frame.querySelector('figcaption').textContent=line([p[1],p[2],p[3]]);
@@ -108,44 +106,35 @@ export function mount(main){unmount();
     addEventListener('claude:export',e=>e.detail.setRows('#list',PROJECTS.map(p=>({Project:p[1],Developer:p[2],Location:p[3]}))),sig)}
 
   /* ongoing projects */
-  const going=m('.going');if(going)going.innerHTML=ONGOING.map(p=>`<li><img src="img/ongoing/${esc(p.photo)}" alt="${esc(line([p.name,p.location]))}" loading="lazy"><h3>${esc(p.name)}</h3><p>${esc(line([p.developer,p.location]))}</p><p class="state">Under execution</p></li>`).join('');
+  const going=m('.going');if(going)going.innerHTML=ONGOING.map(([id,n,d,a])=>`<li><div><img src="img/ongoing/${id}.jpg" alt="${esc(line([n,a]))}" loading="lazy" decoding="async"></div><h3>${esc(n)}</h3><p>${esc(line([d==n?'':d,a]))}</p></li>`).join('');
 
-  /* partners, in tier order */
-  if(m('.tiles.best')){const tile=(c,i)=>`<li style="--i:${i}${c.tile?`;--tile:${c.tile}`:''}">${c.logo?`<img src="img/clients/${c.logo}.webp" alt="${esc(c.name)}" width="${c.w}" height="${c.h}" style="width:${c.s}%" loading="lazy" decoding="async">`:`<span>${esc(c.name)}</span>`}</li>`;
-    const tier=t=>CLIENTS.filter(c=>c.tier==t).map(tile).join('');
-    m('.tiles.best').innerHTML=tier('best');m('.tiles.better').innerHTML=tier('better');
-    m('.belt').innerHTML=`<ul class="tiles good">${tier('good')}</ul>`+(calm?'':`<ul class="tiles good" aria-hidden="true">${tier('good')}</ul>`)}
+  /* clients: the grid in tier order, and the rolling rows on Home */
+  const tile=(c,i)=>`<li style="--i:${i}${c.tile?`;--tile:${c.tile}`:''}"><div>${c.logo?`<img src="img/clients/${c.logo}.webp" alt="${esc(c.name)}" width="${c.w}" height="${c.h}" style="width:${c.s}%" loading="lazy" decoding="async">`:`<span>${esc(c.name)}</span>`}</div></li>`;
+  if(m('.tiles.best')){let n=0;['best','better','good'].forEach(t=>{m('.tiles.'+t).innerHTML=CLIENTS.filter(c=>c.tier==t).map((c,i)=>tile(c,i%5+(i/5|0))).join('')})}
+  $$('.belt',main).forEach((b,k)=>{const h=Math.ceil(CLIENTS.length/2),l=(k?CLIENTS.slice(h):CLIENTS.slice(0,h)).map(tile).join('');b.innerHTML=`<ul class="tiles roller in">${l}</ul>`+(calm?'':`<ul class="tiles roller in" aria-hidden="true">${l}</ul>`)});
 
   /* testimonials */
   const qs=m('.quotes');if(qs&&TESTIMONIALS.length){qs.innerHTML=TESTIMONIALS.map(t=>`<li><blockquote>${esc(t.quote)}</blockquote>${t.logo?`<img src="img/clients/${esc(t.logo)}.webp" alt="" loading="lazy">`:''}<p><b>${esc(t.name)}</b>${esc(line([t.role,t.company]))}</p></li>`).join('');
     m('.qnav').hidden=TESTIMONIALS.length<2;m('.qnav').onclick=e=>{const k=+e.target.dataset.d;k&&qs.scrollBy({left:k*(qs.firstElementChild.offsetWidth+24),behavior:calm?'auto':'smooth'})}}
 
   /* awards */
-  const time=m('#time');if(time)time.innerHTML=AWARDS.map(([d,t,b])=>`<li><time>${d}</time><b>${esc(t)}</b><span>${esc(b)}</span></li>`).join('');
-  gallery(m('#awardpics'),'awards',AWARD_PHOTOS);
+  const won=m('#won');if(won){won.innerHTML=AWARDS.map(([t,by,p,f,c],i)=>`<li><div class="wtext"><h3>${esc(t)}</h3><p class="by">${esc(by)}</p><p>${esc(p)}</p></div>
+    <button type="button" data-i="${i}" aria-label="Open photo: ${esc(c)}"><img src="img/awards/${f}.webp" alt="" loading="lazy" decoding="async"><span class="cov" aria-hidden="true">${Array.from({length:12},(_,k)=>`<i style="--d:${(((k%4)+(k/4|0))/5*.6).toFixed(2)}"></i>`).join('')}</span></button></li>`).join('');
+    won.onclick=e=>{const b=e.target.closest('button');b&&open(AWARDS.map(a=>[`img/awards/${a[3]}.webp`,a[4]]),+b.dataset.i)};once($$('li',won),e=>e.classList.add('in'),{threshold:.35})}
   const count=e=>{const n=+e.dataset.n,x=e.dataset.x||'',t0=performance.now(),f=t=>{if(!e.isConnected)return;const k=Math.min(1,Math.max(0,t-t0)/1400);e.textContent=Math.round(n*(1-(1-k)**3))+x;k<1&&requestAnimationFrame(f)};requestAnimationFrame(f)};
   if(!calm)once($$('.counts dd',main),count,{threshold:.6});
-  once($$('.tiles,.time,.solid h2',main),e=>e.classList.add('in'),{threshold:.15});
+  once($$('.tiles,.solid h2,.gal.six,.mv',main),e=>e.classList.add('in'),{threshold:.15});
 
-  /* enquiry: posts to the form service, or opens the visitor's email app while there is no key */
-  const F=m('#cf');if(F){const send=m('#send'),said=m('#said'),val=k=>F.elements[k].value.trim();
-    const fields=()=>[['Name','name'],['Company','company'],['Email','email'],['Phone','phone'],['Service needed','service'],['Site location','site']].map(([l,k])=>[l,val(k)]).filter(r=>r[1]);
-    const mailto=()=>`mailto:${EMAIL}?subject=${encodeURIComponent('Website enquiry from '+val('name'))}&body=${encodeURIComponent(fields().map(r=>r.join(': ')).join('\r\n')+'\r\n\r\n'+val('message'))}`;
-    const bad={name:v=>v?'':'Enter your full name.',email:v=>!v?'Enter your email address so we can reply.':/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)?'':'This email address looks incomplete. Use the form name@example.com.',message:v=>v?'':'Describe the work: area, stone, dates, anything useful.'};
-    const check=k=>{const e=F.elements[k],msg=bad[k](val(k));e.setAttribute('aria-invalid',!!msg);m('#'+e.getAttribute('aria-describedby')).textContent=msg;return!msg};
-    const label=(t,off)=>{send.textContent=t;send.disabled=!!off};
-    Object.keys(bad).forEach(k=>{F.elements[k].addEventListener('blur',()=>val(k)&&check(k));F.elements[k].addEventListener('input',()=>F.elements[k].getAttribute('aria-invalid')=='true'&&check(k))});
-    F.addEventListener('input',()=>{if(send.textContent!='Send Enquiry'&&!send.disabled){label('Send Enquiry');said.textContent=''}});
-    F.onsubmit=async e=>{e.preventDefault();if(send.disabled)return;const no=Object.keys(bad).filter(k=>!check(k));if(no.length){F.elements[no[0]].focus();return}
-      if(val('botcheck'))return;
-      if(!FORM_KEY){location.href=mailto();said.innerHTML=`Your email app should open with this enquiry filled in. Press send there. If nothing opened, write to <a href="mailto:${EMAIL}">${EMAIL}</a>.`;return}
-      const to=val('email');label('Sending…',true);said.textContent='';
-      try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},signal:AbortSignal.timeout(20000),
-          body:JSON.stringify({access_key:FORM_KEY,subject:`Website enquiry from ${val('name')}`,from_name:'AP Civilworks website',replyto:to,botcheck:'',...Object.fromEntries(fields().map(([l,v])=>[l=='Email'?'email':l=='Name'?'name':l,v])),message:val('message')})});
-        const j=await r.json().catch(()=>({}));if(!r.ok||!j.success)throw Error(j.message||`the form service answered with error ${r.status}`);
-        F.reset();label('Enquiry sent');said.textContent=`We'll reply to ${to} soon.`}
-      catch(x){label('Send Enquiry');const why=x.name=='TimeoutError'?'the form service took too long to answer':x instanceof TypeError?'there is no connection to the form service':x.message;
-        said.innerHTML=`Your enquiry was not sent: ${esc(why)}. <a href="${esc(mailto())}">Send it from your email app instead</a>.`}};
+  /* enquiry: every field is required, then WhatsApp opens with the enquiry filled in */
+  const F=m('#cf');if(F){const said=m('#said'),val=k=>F.elements[k].value.trim();
+    const need={name:'Enter your full name.',company:'Enter your company name.',email:'Enter your email address.',phone:'Enter your phone number.',service:'Choose the service you need.',site:'Enter the site location.',message:'Describe the work: area, stone, dates, anything useful.'};
+    const form={email:v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)?'':'This email address looks incomplete. Use the form name@example.com.',phone:v=>/^\+?[\d\s()-]+$/.test(v)&&/^\d{10,15}$/.test(v.replace(/\D/g,''))?'':'Enter a phone number with at least 10 digits.'};
+    const check=k=>{const e=F.elements[k],v=val(k),msg=v?form[k]?.(v)||'':need[k];e.setAttribute('aria-invalid',!!msg);m('#'+e.getAttribute('aria-describedby')).textContent=msg;return!msg};
+    Object.keys(need).forEach(k=>{const e=F.elements[k];e.addEventListener('blur',()=>val(k)&&check(k));e.addEventListener('input',()=>e.getAttribute('aria-invalid')=='true'&&check(k))});
+    F.onsubmit=e=>{e.preventDefault();const no=Object.keys(need).filter(k=>!check(k));if(no.length){F.elements[no[0]].focus();return}
+      const text=[`Website enquiry for ${BRAND}`,'',...[['Name','name'],['Company','company'],['Email','email'],['Phone','phone'],['Service needed','service'],['Site location','site']].map(([l,k])=>`${l}: ${val(k)}`),'',val('message')].join('\n');
+      const url=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`,w=window.open(url,'_blank');if(w)w.opener=null;
+      said.innerHTML=`${w?'WhatsApp is open in a new tab. Press send there.':'Your browser blocked the new tab.'} <a href="${esc(url)}" target="_blank" rel="noopener">Open WhatsApp</a>`};
     m('#copy').onclick=async e=>{const b=e.target;try{await navigator.clipboard.writeText(EMAIL);b.textContent='Copied'}catch{getSelection().selectAllChildren(m('.big a'));b.textContent='Press Ctrl+C to copy'}setTimeout(()=>b.isConnected&&(b.textContent='Copy Email'),2200)}}
 
   cleanup=()=>{ac.abort();io.forEach(o=>o.disconnect());solids=[]};

@@ -1,58 +1,54 @@
 // Everything the client may want to edit lives here.
 
-// The only enquiry channel.
+export const BRAND = 'APCIVILWORKS';
 export const EMAIL = 'apcivilwork@gmail.com';
-// Web3Forms access key made with the address above at web3forms.com.
-// While this is empty, the form opens the visitor's own email app instead.
-export const FORM_KEY = '';
-// The spelling to confirm: Kumawat (client brief) or Kumavat (GST certificate). Change it here only.
-export const FOUNDER = 'Amar Singh Kumawat';
-// Left empty until the client says to show them. Fill one in and it appears on the site.
-export const PHONE = '';
-export const GSTIN = '';
-export const HOURS = '';
+// The enquiry form opens WhatsApp to this number (country code first, digits only). The number is not printed on the site.
+export const WHATSAPP = '919821114763';
+export const FOUNDER = 'Amarsingh P. Kumavat';
+
 // Marble on the 3D logo: 'makrana' (white, as in the client's logo) or 'portoro' (black with gold veins).
 // The light themes always use the dark stone, as white would disappear into the page.
 export const LOGO_STONE = 'makrana';
 
-// Completed projects: id (photo is img/<id>.jpg), name, developer, area, stop on the line
+// Completed projects, in the order of the company profile. The 3D hall shows them in this order too.
+// id (photo is img/<id>.jpg), name, developer, area, stop on the line
 export const PROJECTS = [
-["evara", "Evara", "Kolte Patil Developers", "Borivali West", "Borivali"],
-["savana", "Savana", "Viceroy Properties", "Kandivali", "Kandivali"],
-["anmol", "Anmol Fortune", "The Wadhwa Group", "Goregaon West", "Goregaon"],
-["verve", "Verve", "Kolte Patil Developers", "Goregaon West", "Goregaon"],
-["karmvir", "Karmvir Group project", "Karmvir Group", "Goregaon East", "Goregaon"],
-["suntecity", "Sunteck City", "Sunteck Realty", "Ram Mandir", "Ram Mandir"],
-["patelmum", "Patel Engineering office", "Patel Engineering", "Jogeshwari", "Jogeshwari"],
-["rna", "RNA, Milat Nagar", "RNA Builders", "Andheri West", "Andheri"],
-["luma", "Luma", "Dynamix Group", "Andheri East", "Andheri"],
-["omnivash", "Om Nivash", "The Wadhwa Group", "Juhu", "Juhu"],
-["woodstock", "Woodstock Gardens", "Woodstock Group", "Juhu", "Juhu"],
-["ibsnor", "Ibsnor", "Radius Developers", "Santacruz West", "Santacruz"],
-["alora", "Alora", "Kolte Patil Developers", "Santacruz East", "Santacruz"],
-["tagore", "96 Tagore", "Notandas Realty", "Santacruz", "Santacruz"],
-["vashu", "Vashu Kamal", "The Wadhwa Group", "Bandra West", "Bandra"],
-["casapali", "Casa Pali", "Notandas Realty", "Bandra West", "Bandra"],
-["bkc28", "BKC 28", "Shapoorji Pallonji Group", "Bandra East", "Bandra"],
 ["onebkc", "One BKC", "Radius Developers", "BKC", "BKC"],
+["zinnia", "Zinnia CHS", "Prince Care Realty", "Mahim West", "Mahim"],
+["ibsnor", "Ibsnor", "Radius Developers", "Santacruz West", "Santacruz"],
+["seamount", "Sea Mount", "Lodha Developers", "", "Other sites"],
+["vashu", "Vashu Kamal", "The Wadhwa Group", "Bandra West", "Bandra"],
+["imperial", "Imperial Heights", "Radius Developers", "", "Other sites"],
+["anmol", "Anmol Fortune", "The Wadhwa Group", "Goregaon West", "Goregaon"],
 ["capital", "The Capital", "The Wadhwa Group", "BKC", "BKC"],
 ["signature", "Signature Island", "Sunteck Realty", "BKC", "BKC"],
-["zinnia", "Zinnia CHS", "Prince Care Realty", "Mahim West", "Mahim"],
-["south25", "25 South", "", "Prabhadevi", "Prabhadevi"],
-["ncp", "NCP", "Lodha Developers", "Wadala", "Wadala"],
-["silverarch", "Silver Arch", "", "Nepean Sea Road", "Nepean Sea Road"],
-["patelchambers", "Patel Chambers", "Patel Engineering", "Fort", "Fort"],
-["reliance", "Reliance Guest House", "Reliance Industries", "Nagothane", "Beyond Mumbai"],
-["lnt", "L&T Knowledge City", "Larsen & Toubro", "Vadodara, Gujarat", "Beyond Mumbai"],
+["suntecity", "Sunteck City", "Sunteck Realty", "Ram Mandir", "Ram Mandir"],
 ["patelhyd", "Patel Engineering office", "Patel Engineering", "Hyderabad", "Beyond Mumbai"],
-["seamount", "Sea Mount", "Lodha Developers", "", "Other sites"],
-["imperial", "Imperial Heights", "Radius Developers", "", "Other sites"],
-["somaiya", "Somaiya Hostel", "Mehta Jaising Builders", "", "Other sites"]];
-// Projects whose only photos carry a property-portal watermark. Their row shows a marble name tile instead.
+["patelmum", "Patel Engineering office", "Patel Engineering", "Jogeshwari", "Jogeshwari"],
+["lnt", "L&T Knowledge City", "Larsen & Toubro", "Vadodara, Gujarat", "Beyond Mumbai"],
+["ncp", "NCP", "Lodha Developers", "Wadala", "Wadala"],
+["reliance", "Reliance Guest House", "Reliance Industries", "Nagothane", "Beyond Mumbai"],
+["rna", "RNA, Milat Nagar", "RNA Builders", "Andheri West", "Andheri"],
+["omnivash", "Om Nivash", "The Wadhwa Group", "Juhu", "Juhu"],
+["karmvir", "Karmvir Group project", "Karmvir Group", "Goregaon East", "Goregaon"],
+["woodstock", "Woodstock Gardens", "Woodstock Group", "Juhu", "Juhu"],
+["somaiya", "Somaiya Hostel", "Mehta Jaising Builders", "", "Other sites"],
+["patelchambers", "Patel Chambers", "Patel Engineering", "Fort", "Fort"],
+["silverarch", "Silver Arch", "", "Nepean Sea Road", "Nepean Sea Road"],
+["south25", "25 South", "", "Prabhadevi", "Prabhadevi"],
+["savana", "Savana", "Viceroy Properties", "Kandivali", "Kandivali"],
+["verve", "Verve", "Kolte Patil Developers", "Goregaon West", "Goregaon"],
+["evara", "Evara", "Kolte Patil Developers", "Borivali West", "Borivali"],
+["alora", "Alora", "Kolte Patil Developers", "Santacruz East", "Santacruz"],
+["luma", "Luma", "Dynamix Group", "Andheri East", "Andheri"],
+["tagore", "96 Tagore", "Notandas Realty", "Santacruz", "Santacruz"],
+["casapali", "Casa Pali", "Notandas Realty", "Bandra West", "Bandra"],
+["bkc28", "BKC 28", "Shapoorji Pallonji Group", "Bandra East", "Bandra"]];
+// The stops of the area filter, along the railway line
+export const STOPS = ["Borivali","Kandivali","Goregaon","Ram Mandir","Jogeshwari","Andheri","Juhu","Santacruz","Bandra","BKC","Mahim","Prabhadevi","Wadala","Nepean Sea Road","Fort","Beyond Mumbai","Other sites"];
+// Projects whose only photos carry a property-portal watermark. They show a marble name tile instead.
 // When a clean photo arrives, save it as img/<id>.jpg and take the id out of this list.
-export const NO_PHOTO = ["alora", "zinnia", "ibsnor"];
-// The ten projects in the 3D hall
-export const HALL = ["tagore", "ncp", "suntecity", "verve", "evara", "luma", "savana", "south25", "casapali", "signature"];
+export const NO_PHOTO = ["zinnia", "ibsnor"];
 // More photos of one project, shown when its row is opened: img/<id>/<n>.webp and a small <n>-s.webp
 export const GALLERY = {tagore: [
 'Stone-faced columns and planters at the entrance',
@@ -62,12 +58,22 @@ export const GALLERY = {tagore: [
 'Drop-off court with banded stone paving',
 'Column with a cut diamond pattern']};
 
-// Projects under execution. While this list is empty the section and its menu entry stay hidden.
-// Add one like this, with the photo saved as img/ongoing/<photo>:
-// {name: 'Project name', developer: 'Developer', location: 'Area, city', photo: 'file.jpg'},
-export const ONGOING = [];
+// Ongoing projects, from the client's list. id (photo is img/ongoing/<id>.jpg), name, developer, area
+export const ONGOING = [
+["alora", "Alora", "Kolte Patil Developers", "Santacruz East"],
+["zeus", "Zeus Housing Company", "MJ Shah Group", "Lower Parel East"],
+["k2courtyard", "K-2 Courtyard", "MS Realty Developers", "Kalina"],
+["centrio", "Centrio Lifespace", "MJ Shah Group", "Govandi"],
+["esquina", "Esquina", "MS Realty Developers", "Andheri West"],
+["luma", "Luma", "Dynamix Group", "Airport, Andheri East"],
+["viceroy", "Viceroy Prive", "Viceroy Properties LLP", "Kandivali East"],
+["notan", "Notan House", "Notandas Realty", "Vile Parle West"],
+["sumer", "Sumer Prime", "Sumer Group", "Lower Parel"],
+["marwah", "Marwah Steel Pvt. Ltd.", "Marwah Steel Pvt. Ltd.", "Andheri East"],
+["hotelbird", "Hotel Birds Group", "Fankaar Interiors", "Jewar Airport, Noida"],
+["mayur", "Mayur Farm House", "Mayur", "Karjat"]];
 
-// Partners in the client's order. s = logo width as a % of its tile, set so all logos look equal in size.
+// Clients in the client's order. s = logo width as a % of its tile, set so all logos look equal in size.
 // tile = tile colour for logos supplied in white or on their own colour. No logo = the name is set in type.
 export const CLIENTS = [
 {name:"Lodha Developers Limited",tier:"best",logo:"lodha-developers-limited",w:640,h:101,s:76,tile:"#0d0d0d"},
@@ -84,10 +90,11 @@ export const CLIENTS = [
 {name:"Radius Developers LLP",tier:"better",logo:"radius-developers-llp",w:171,h:47,s:65},
 {name:"Sunteck Realty Ltd.",tier:"better",logo:"sunteck-realty-ltd",w:386,h:111,s:64},
 {name:"Patel Engineering Ltd.",tier:"better",logo:"patel-engineering-ltd",w:394,h:208,s:47},
-{name:"Zeus Housing Company",tier:"better"},
+{name:"Zeus Housing Company",tier:"better",logo:"zeus-housing-company",w:125,h:264,s:22},
 {name:"Mayur Farms, Karjat",tier:"good"},
-{name:"Marwah Steels Pvt. Ltd.",tier:"good"}, // name in type until the client sends an official logo
-{name:"Sumer Group",tier:"good"},
+{name:"Marwah Steels Pvt. Ltd.",tier:"good",logo:"marwah-steels",w:357,h:219,s:46},
+{name:"Sumer Group",tier:"good",logo:"sumer-group",w:483,h:256,s:60},
+{name:"Karmvir Chiraj Realty LLP",tier:"good",logo:"karmvir-chiraj-realty",w:482,h:133,s:74},
 {name:"Prince Care Realty",tier:"good",logo:"prince-care-realty",w:259,h:74,s:64},
 {name:"Larsen & Toubro Limited",tier:"good",logo:"larsen-and-toubro-limited",w:225,h:225,s:34},
 {name:"RNA Builders Limited",tier:"good",logo:"rna-builders-limited",w:401,h:401,s:34},
@@ -104,40 +111,39 @@ export const TESTIMONIALS = [];
 
 // name, text, photo in img/service/, what the photo shows
 export const SERVICES = [
-['Tile installation','Floor and wall tiles, set to one line so the joints run straight from the floor up the wall.','tile','Café with plank tile flooring and stone-clad walls'],
-['Marble installation','Marble flooring and wall panels. Slabs cut from one block are opened like a book, so the veins mirror across the joint.','marble','Lift lobby lined with veined marble slabs'],
-['Granite and stone works','Natural stone for the places that take the most wear: steps, thresholds, counters and entrances.','granite','Building entrance in grey stone, with the walls and threshold in one material'],
-['Stone cladding','Interior and exterior walls faced in stone, course over course.','cladding','Stone-clad columns at 96 Tagore, Santacruz'],
-['Flooring solutions','Complete floors with their patterns, borders and surface finish.','flooring','Banded stone paving at 96 Tagore, Santacruz'],
-['Specialised fixing works','Cutting, fitting and finishing where a straight tile will not do. Medallions, curves and awkward corners.','special','Stone column with a cut diamond pattern at 96 Tagore, Santacruz']];
+['Tile Installation','Professional floor and wall tiling, set to one line so every joint runs true from the floor up the wall.','tile','Café with plank tile flooring and stone-clad walls'],
+['Marble Installation','Precision marble flooring and wall cladding, with slabs book-matched so the veins carry on across every joint.','marble','Lift lobby lined with veined marble slabs'],
+['Granite and Stone Works','Expert installation of natural stone for the steps, thresholds, counters and entrances that take the most wear.','granite','Building entrance in grey stone, with the walls and threshold in one material'],
+['Stone Cladding','Interior and exterior walls faced in natural stone, fixed course by course and finished to last.','cladding','Stone-clad columns at 96 Tagore, Santacruz'],
+['Flooring Solutions','Complete floors, from the pattern and borders to the final surface finish.','flooring','Banded stone paving at 96 Tagore, Santacruz'],
+['Specialised Fixing Works','Accurate cutting, fitting and finishing for curves, medallions, relief walls and one-of-a-kind layouts.','special','Stone column with a cut diamond pattern at 96 Tagore, Santacruz']];
 
-// Awards, read from the certificates and the trophy. Photos are in img/awards/.
+// Awards: title, who gave it and when, text, photo in img/awards/, what the photo shows
 export const AWARDS = [
-['August 2023','Quality Champion of the Month','Viceroy Properties'],
-['August 2025','Contractor of the Month','Viceroy Properties'],
-['August 2025','The Key Contributor Award','Viceroy Properties']];
-export const AWARD_PHOTOS = [
-['ceremony','Amar Singh receiving the trophy and certificate from Viceroy Properties'],
-['contractor-of-the-month-2025','Contractor of the Month certificate, August 2025'],
-['key-contributor-2025','The Key Contributor Award trophy, August 2025'],
-['quality-champion-2023','Quality Champion of the Month certificate, August 2023'],
-['team','The AP Civilworks site team with their certificates']];
+['Contractor of the Month','Viceroy Properties, August 2025','Presented to APCIVILWORKS for exceptional performance and dedication on site.','contractor','Amarsingh P. Kumavat receiving the trophy and certificate from Viceroy Properties'],
+['Quality Champion of the Month','Viceroy Properties, August 2023','Awarded for Best Contractor in Finishing and for meeting the project\u2019s quality targets.','quality-champion','Quality Champion of the Month certificate from Viceroy Properties, August 2023'],
+['Best Safety Award','MS Realty, K-2 Courtyard, Kalina','A Certificate of Appreciation for our site team\u2019s exemplary and proactive safety efforts.','safety','Certificate of Appreciation for safety efforts from MS Realty, K-2 Courtyard']];
 
-// Meet the Team (About Us). Photos from the client's MORE PHOTOS folder, 24 Dec. Files in img/team/ (-s is the small version).
-// The site in them is still under construction: it stays out of ONGOING until the client names it.
+// The team grid (About Us): six photos in img/team/ (-s is the small version)
 export const TEAM_PHOTOS = [
-['crew','The AP Civilworks crew in hard hats, lined up across a paved courtyard at a building site'],
-['crew-close','Ten members of the AP Civilworks crew in hard hats and safety vests on site'],
-['crew-four','A closer view of AP Civilworks crew members in hard hats on site']];
-// Names and roles under the team photos. Left empty until the client sends them.
-// {name: 'Full name', role: 'Role'},
-export const TEAM = [];
+['courtyard','The APCIVILWORKS crew in hard hats, lined up at Courtyard'],
+['line','APCIVILWORKS crew members in hard hats and safety vests on site'],
+['crew','The full crew across a paved courtyard at a building site'],
+['courtyard-right','APCIVILWORKS crew members with arms folded at Courtyard'],
+['crew-four','A closer view of crew members in hard hats and safety vests'],
+['certificates','The site team holding their certificates']];
 
-// Finished floors and walls from recent sites (Our Services). Files in img/sites/.
-// Not named, and not yet confirmed as AP Civilworks' own work: ask the client before naming a project or claiming the work.
+// Glimpse of Our Projects (Our Services). Files in img/sites/.
 export const SITE_PHOTOS = [
-['tiled-room','Room floored in large grey tiles laid in a staggered pattern'],
-['lift-lobby','Lift lobby and corridor in pale large-format floor tiles'],
-['corridor','Corridor in pale floor tiles, joints running straight to the window'],
-['panelled-lobby','Wood-panelled lobby with a stone-look tiled floor'],
-['feature-wall','Lit feature wall in carved stone above a tiled floor']];
+['lobby-onyx','Reception with onyx-look wall slabs, a green wall and a dark marble desk'],
+['facade-1','House faced in travertine, with carved stone bands on every balcony'],
+['reception','96 Tagore reception in dark stone with a polished marble floor'],
+['tagore-wall','96 Tagore boundary wall in black veined stone'],
+['lift-onyx','Lift lobby lined with banded stone slabs'],
+['notan-house','Notan House entrance wall in grey veined stone'],
+['lounge','Lounge with a polished large-format stone floor'],
+['facade-3','Travertine facade with a carved relief panel'],
+['cafe-tables','Caf\u00e9 with grey marble walls and tables'],
+['relief-wall','Lit relief wall in carved stone above a tiled floor'],
+['cafe-counter','Caf\u00e9 counter built in grey marble'],
+['facade-6','Travertine house seen from the street corner']];

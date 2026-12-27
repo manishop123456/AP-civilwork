@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Completed Projects | APCIVILWORKS</title>
+<meta name="claude:search" content="Completed projects page of APCIVILWORKS. A 3D hall with photos of all 31 projects from the company profile, then the full list filtered by area along a railway line from Borivali to Fort, with photos.">
+<meta name="description" content="Projects completed by APCIVILWORKS, from Borivali to Fort and beyond Mumbai, for Lodha, Wadhwa, Notandas, Kolte Patil, Sunteck, Radius and others.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#000000">
+
+<script>/* colour theme: ?theme=0..4, see the top of style.css */(t=>{if(/^[1-4]$/.test(t))document.documentElement.dataset.theme=t})(new URLSearchParams(location.search).get('theme'));document.documentElement.classList.add('js')</script>
+<link rel="icon" href="img/logo-white.png">
+<link rel="preload" href="vendor/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+<link rel="modulepreload" href="app.js"><link rel="modulepreload" href="ui.js"><link rel="modulepreload" href="data.js"><link rel="modulepreload" href="logo.js">
+</head>
+<body>
+<!-- Built by build.mjs from src/. Edit src/pages/completed.html or src/layout.html, then run: node build.mjs -->
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="fade" aria-hidden="true"></div>
+<div id="cover" aria-hidden="true"></div>
+
+<div id="load" role="status" aria-label="Loading">
+  <svg viewBox="-3 -0.1 7.4 1.8" aria-hidden="true"><path id="sw0"/><clipPath id="swc"><rect id="swr" x="-3" y="-1" width="0" height="4"/></clipPath><path id="sw1" clip-path="url(#swc)"/><defs><linearGradient id="au" x1="0" x2="1"><stop offset="0" class="m1"/><stop offset=".35" class="m2"/><stop offset=".6" class="m3"/><stop offset="1" class="m2"/></linearGradient></defs></svg>
+</div>
+
+<header>
+  <a href="index.html" class="home" aria-label="APCIVILWORKS, home"><img class="logo" src="img/logo-white.webp" alt="APCIVILWORKS" width="320" height="166"></a>
+  <button id="mb" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main">
+    <ul><li><a href="index.html">Home</a></li>
+    <li class="dd"><a href="about.html">About Us</a><button type="button" class="dt" aria-expanded="false" aria-controls="m-about" aria-label="About Us: show sections"></button>
+    <ul class="sub" id="m-about"><li><a href="about.html#company">About the Company</a></li><li><a href="about.html#founder">Founder</a></li><li><a href="about.html#mission">Mission and Vision</a></li><li><a href="about.html#why">Why Choose APCIVILWORKS</a></li><li><a href="about.html#awards">Awards and Recognition</a></li><li><a href="about.html#team">The People Behind Every Build</a></li></ul></li>
+    <li class="dd"><a href="services.html">Our Services</a><button type="button" class="dt" aria-expanded="false" aria-controls="m-services" aria-label="Our Services: show sections"></button>
+    <ul class="sub" id="m-services"><li><a href="services.html#tile">Tile Installation</a></li><li><a href="services.html#marble">Marble Installation</a></li><li><a href="services.html#granite">Granite and Stone Works</a></li><li><a href="services.html#cladding">Stone Cladding</a></li><li><a href="services.html#flooring">Flooring Solutions</a></li><li><a href="services.html#special">Specialised Fixing Works</a></li></ul></li>
+    <li><a href="process.html">Our Process</a></li>
+    <li><a href="completed-projects.html" aria-current="page">Completed Projects</a></li>
+    <li><a href="ongoing-projects.html">Ongoing Projects</a></li>
+    <li><a href="clients.html">Our Clients</a></li>
+    <li><a href="contact.html" class="cta">Contact Us</a></li></ul>
+  </nav>
+</header>
+<div id="line" aria-hidden="true"></div>
+
+<main id="main">
+<section class="pin" id="hall" data-s="hall" data-set="done" style="--h:1950vh"><div class="stick">
+  <div class="beat title zoom" data-r="-1,.036"><h1 tabindex="-1"><span>Our Completed Projects</span></h1><i></i>
+    <p class="intro">Every project here carries our craftsmanship, precision and commitment to quality. From residential towers and corporate offices to hostels and guest houses, our teams have fixed the floors, walls and facades that people live and work with every day. Walk through the gallery to see them one by one, or go straight to the list to find a project by its area.</p>
+    <a class="btn" href="#completed">View the List</a></div>
+  <div id="cap" aria-live="off"><b></b><span></span></div>
+</div></section>
+
+<section class="solid stone" id="completed">
+  <div class="wrap">
+    <h2>Find a Project by Area</h2>
+    <p class="lead">Borivali to Fort, station by station. Pick a stop to see what we completed there.</p>
+    <div class="rail" id="rail" role="group" aria-label="Filter projects by area"></div>
+    <div class="plist">
+      <ul id="list"></ul>
+      <figure id="frame"><img alt="" src="img/onebkc.jpg" loading="lazy"><div class="ntile" hidden><b></b><span>Photo to follow</span></div><figcaption></figcaption><div class="thumbs"></div></figure>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="solid">
+  <div class="wrap foot">
+    <a href="index.html" aria-label="APCIVILWORKS, home"><img class="logo" src="img/logo-white.webp" alt="APCIVILWORKS" width="320" height="166" loading="lazy"></a>
+    <nav id="fnav" aria-label="Footer"><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li><li><a href="services.html">Our Services</a></li><li><a href="process.html">Our Process</a></li><li><a href="completed-projects.html">Completed Projects</a></li><li><a href="ongoing-projects.html">Ongoing Projects</a></li><li><a href="clients.html">Our Clients</a></li><li><a href="contact.html">Contact Us</a></li></ul></nav>
+    <div class="fmeet">
+      <a data-email href="mailto:apcivilwork@gmail.com">apcivilwork@gmail.com</a>
+      <ul class="social">
+        <li><a href="https://www.instagram.com/apcivilworks" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r=".6"/></svg>Instagram</a></li>
+        <li><a href="https://www.facebook.com/profile.php?id=61597365405855" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 21v-8h3l.5-3.5H14V7.4c0-1 .4-1.9 2-1.9h1.7V2.6S16.2 2.4 15 2.4c-2.8 0-4.6 1.7-4.6 4.6v2.5H7.3V13h3.1v8"/></svg>Facebook</a></li>
+      </ul>
+    </div>
+    <div class="copy"><p>© <span id="yr">2026</span> APCIVILWORKS. All rights reserved.</p>
+      <p><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms and Conditions</a></p></div>
+  </div>
+</footer>
+
+<dialog id="box" aria-label="Photo"><figure><img alt=""><figcaption></figcaption></figure>
+  <button type="button" data-d="-1">Previous</button><button type="button" data-d="1">Next</button><button type="button" data-d="0">Close</button></dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>
