@@ -1,4 +1,4 @@
-import {BRAND,EMAIL,WHATSAPP,FOUNDER,PROJECTS,STOPS,GALLERY,ONGOING,CLIENTS,TESTIMONIALS,SERVICES,AWARDS,NO_PHOTO,TEAM_PHOTOS,SITE_PHOTOS} from './data.js';
+import {BRAND,EMAIL,PHONE,WHATSAPP,FOUNDER,PROJECTS,STOPS,GALLERY,ONGOING,CLIENTS,TESTIMONIALS,SERVICES,AWARDS,NO_PHOTO,TEAM_PHOTOS,SITE_PHOTOS} from './data.js';
 import {SVC,at} from './timing.js';
 import L from './logo.js';
 const $=q=>document.querySelector(q), $$=(q,r=document)=>[...r.querySelectorAll(q)];
@@ -9,7 +9,7 @@ const small=matchMedia('(max-width:820px)'), wide=matchMedia('(min-width:1281px)
 
 /* text that lives in data.js, for the part of the page given */
 const fill=r=>{$$('[data-founder]',r).forEach(e=>e.textContent=FOUNDER);$$('[data-founder-alt]',r).forEach(e=>e.alt=`${FOUNDER}, founder of ${BRAND}`);
-  $$('[data-email]',r).forEach(e=>{e.textContent=EMAIL;e.href='mailto:'+EMAIL});};
+  $$('[data-email]',r).forEach(e=>{e.textContent=EMAIL;e.href='mailto:'+EMAIL});$$('[data-phone]',r).forEach(e=>{e.textContent=PHONE;e.href='tel:'+PHONE.replace(/\s/g,'')});};
 
 /* full-screen photos */
 const box=$('#box');let set=[],at0=0;
@@ -88,25 +88,20 @@ export function mount(main){unmount();
   gallery(m('#sitepics'),'sites',SITE_PHOTOS);
   gallery(m('#crew'),'team',TEAM_PHOTOS);
 
-  /* project list (Completed and Ongoing): pick a row, or hover it with a mouse, to see the building.
-     Completed also has the area filter and photo galleries */
-  const frame=m('#frame'),list=m('#list');
-  if(frame){const rail=m('#rail'),going=!!m('#ongoing');let stop='All',shown;const plist=m('.plist'),thumbs=frame.querySelector('.thumbs'),im=frame.querySelector('img'),nt=frame.querySelector('.ntile');
-    const items=going?ONGOING.map(([id,n,d,a])=>({id,n,d:d==n?'':d,a,src:`img/ongoing/${id}.jpg`}))
-      :PROJECTS.map(([id,n,d,a,s])=>({id,n,d,a,stop:s,src:NO_PHOTO.includes(id)?null:`img/${id}.jpg`,g:GALLERY[id]}));
-    if(rail)rail.innerHTML=['All',...STOPS].map(s=>`<button type="button" aria-pressed="${s=='All'}" class="${/Beyond|Other|All/.test(s)?'off':''}" data-k="${s}">${s=='All'?'All '+items.length:s}</button>`).join('');
-    const show=id=>{const p=items.find(p=>p.id==id),g=p.g;
-      if(shown!=id){shown=id;im.hidden=!p.src;nt.hidden=!!p.src;if(!p.src)nt.firstChild.textContent=p.n;else{im.src=p.src;im.alt=line([p.n,p.a||p.d])}frame.querySelector('figcaption').textContent=line([p.n,p.d,p.a]);
-        thumbs.innerHTML=g?g.map((c,i)=>thumb(id,i+1,c,i)).join(''):'';thumbs.hidden=!g;if(g)thumbs.onclick=e=>{const b=e.target.closest('button');b&&open(g.map((c,i)=>[`img/${id}/${i+1}.webp`,`${p.n}: ${c}`]),+b.dataset.i)}}
-      $$('button[data-id]',list).forEach(b=>{const on=b.dataset.id==id;b.setAttribute('aria-current',on);if(on&&small.matches)b.after(frame)})};
-    const draw=()=>{if(!small.matches||frame.parentNode!==plist)plist.append(frame);
-      const r=items.filter(p=>stop=='All'||p.stop==stop);
-      list.innerHTML=r.map(p=>`<li><button type="button" data-id="${p.id}"><b>${esc(p.n)}</b><span>${esc(line([p.d,p.a]))}</span></button></li>`).join('');show(r[0].id)};
-    list.onclick=e=>{const b=e.target.closest('button[data-id]');b&&show(b.dataset.id)};
-    list.addEventListener('pointerover',e=>{const b=e.target.closest('button[data-id]');if(b&&e.pointerType=='mouse'&&!small.matches)show(b.dataset.id)});
-    if(rail)rail.onclick=e=>{const b=e.target.closest('button');if(!b)return;stop=b.dataset.k;$$('#rail button',main).forEach(x=>x.setAttribute('aria-pressed',x==b));draw()};
-    small.addEventListener('change',draw,sig);draw();
-    addEventListener('claude:export',e=>e.detail.setRows('#list',items.map(p=>({Project:p.n,Developer:p.d,Location:p.a}))),sig)}
+  /* completed projects: photo cards like Ongoing, filtered by area; a project with more photos opens them in the viewer */
+  const list=m('#list');
+  if(list&&m('#rail')){let stop='All';
+    m('#rail').innerHTML=['All',...STOPS].map(s=>`<button type="button" aria-pressed="${s=='All'}" class="${/Beyond|Other|All/.test(s)?'off':''}" data-k="${s}">${s=='All'?'All '+PROJECTS.length:s}</button>`).join('');
+    const card=([id,n,d,a])=>{const g=GALLERY[id],pic=NO_PHOTO.includes(id)?`<div class="ntile"><b>${esc(n)}</b><span>Photo to follow</span></div>`:`<img src="img/${id}.jpg" alt="${esc(line([n,a||d]))}" loading="lazy" decoding="async">`;
+      return `<li><div>${g?`<button type="button" data-id="${id}" aria-label="Open ${g.length} photos of ${esc(n)}">${pic}</button>`:pic}</div><h3>${esc(n)}</h3><p>${esc(line([d,a]))}</p>${g?`<button type="button" class="more" data-id="${id}">View ${g.length} photos</button>`:''}</li>`};
+    const draw=()=>{list.innerHTML=PROJECTS.filter(p=>stop=='All'||p[4]==stop).map(card).join('')};
+    list.onclick=e=>{const b=e.target.closest('button[data-id]');if(!b)return;const id=b.dataset.id,p=PROJECTS.find(p=>p[0]==id);open(GALLERY[id].map((c,i)=>[`img/${id}/${i+1}.webp`,`${p[1]}: ${c}`]),0)};
+    m('#rail').onclick=e=>{const b=e.target.closest('button');if(!b)return;stop=b.dataset.k;$$('#rail button',main).forEach(x=>x.setAttribute('aria-pressed',x==b));draw()};
+    draw();
+    addEventListener('claude:export',e=>e.detail.setRows('#list',PROJECTS.map(p=>({Project:p[1],Developer:p[2],Location:p[3]}))),sig)}
+
+  /* ongoing projects */
+  const going=m('#ongoing .going');if(going)going.innerHTML=ONGOING.map(([id,n,d,a])=>`<li><div><img src="img/ongoing/${id}.jpg" alt="${esc(line([n,a]))}" loading="lazy" decoding="async"></div><h3>${esc(n)}</h3><p>${esc(line([d==n?'':d,a]))}</p></li>`).join('');
 
   /* clients: the grid in tier order, and the rolling rows on Home */
   const tile=(c,i)=>`<li style="--i:${i}${c.tile?`;--tile:${c.tile}`:''}"><div>${c.logo?`<img src="img/clients/${c.logo}.webp" alt="${esc(c.name)}" width="${c.w}" height="${c.h}" style="width:${c.s}%" loading="lazy" decoding="async">`:`<span>${esc(c.name)}</span>`}</div></li>`;
