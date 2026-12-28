@@ -111,9 +111,9 @@ export const TESTIMONIALS = [];
 
 // name, text, photo in img/service/, what the photo shows
 export const SERVICES = [
-['Tile Installation','Professional floor and wall tiling, set to one line so every joint runs true from the floor up the wall.','tile','Curved staircase with lit stone steps'],
-['Marble Installation','Precision marble flooring and wall cladding, with slabs book-matched so the veins carry on across every joint.','marble','Lift lobby lined with banded marble slabs'],
-['Granite and Stone Works','Expert installation of natural stone for the steps, thresholds, counters and entrances that take the most wear.','granite','Building entrance in grey stone, with the walls and threshold in one material'],
+['Tile Installation','Professional floor and wall tiling, set to one line so every joint runs true from the floor up the wall.','tile','Lift lobby lined with large banded slabs above a light floor'],
+['Marble Installation','Precision marble flooring and wall cladding, with slabs book-matched so the veins carry on across every joint.','marble','Lobby with a beige veined marble floor and curved walls'],
+['Granite and Stone Works','Expert installation of natural stone for the steps, thresholds, counters and entrances that take the most wear.','granite','Curved staircase with lit stone steps'],
 ['Stone Cladding','Interior and exterior walls faced in natural stone, fixed course by course and finished to last.','cladding','Stone-clad columns at 96 Tagore, Santacruz'],
 ['Flooring Solutions','Complete floors, from the pattern and borders to the final surface finish.','flooring','Lobby with a beige veined stone floor and a matching reception desk'],
 ['Specialised Fixing Works','Accurate cutting, fitting and finishing for curves, medallions, relief walls and one-of-a-kind layouts.','special','Dining table with a shaped stone top and a matching stone base']];
