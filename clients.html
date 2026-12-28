@@ -60,6 +60,27 @@
   </div>
 </section>
 
+<section class="solid stone" id="client-list">
+  <div class="wrap">
+    <h2 id="client-list-h">Client List</h2>
+    <div class="ctab">
+      <div class="ctop">
+        <div class="cfield"><label for="ct-size">Entries per page</label>
+          <select id="ct-size"><option value="10" selected>10</option><option value="25">25</option><option value="all">All</option></select></div>
+        <div class="cfield"><label for="ct-q">Search</label><input id="ct-q" type="search" autocomplete="off" spellcheck="false"></div>
+      </div>
+      <table class="clist" aria-labelledby="client-list-h">
+        <thead><tr>
+          <th scope="col" class="cno" aria-sort="ascending"><button type="button" data-k="no">Sr. No.</button></th>
+          <th scope="col"><button type="button" data-k="name">Name of Client</button></th>
+        </tr></thead>
+        <tbody id="ct-body"></tbody>
+      </table>
+      <div class="cbot"><p id="ct-info" aria-live="polite"></p><nav class="cpages" id="ct-pages" aria-label="Client list pages"></nav></div>
+    </div>
+  </div>
+</section>
+
 <section class="solid stone" id="testimonials">
   <div class="wrap"><h2>Client Testimonials</h2>
     <ul class="quotes" tabindex="0" aria-label="Client testimonials"></ul>

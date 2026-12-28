@@ -283,3 +283,32 @@ body{font-size:16px}
 }
 @media(min-width:560px) and (max-width:820px){.tiles.best,.tiles.better,.tiles.good{grid-template-columns:repeat(5,minmax(0,1fr))}.best li:first-child{grid-column:auto;aspect-ratio:3/2.2}.best li:first-child img{width:76%!important}.better span{font-size:13px;padding:0 6%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.belt{width:auto;padding-inline:var(--side)}.belt .tiles{flex-wrap:wrap;justify-content:center;padding:0}}
+
+/* client list (Our Clients): a plain panel over the marble so the names read easily */
+.ctab{margin-top:40px;background:var(--field);color:var(--on);padding:clamp(16px,2.6vw,36px);box-shadow:0 18px 40px #0003;font-size:18px}
+.ctop,.cbot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px}.ctop{margin-bottom:24px}.cbot{margin-top:24px}
+.cfield{display:flex;align-items:center;gap:12px}.cfield label{font-weight:600}
+.cfield :is(select,input){font:inherit;color:var(--on);background:var(--field);border:1.5px solid var(--field-line);border-radius:0;min-height:46px;padding:0 12px}.cfield input{width:min(280px,60vw)}
+.cfield :is(select,input):focus{border-color:var(--on);outline:2px solid var(--on);outline-offset:0}
+.clist{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed}.clist .cno{width:9.5em}
+.clist th{padding:0;background:#000;color:#fff;text-align:left;border-bottom:3px solid;border-image:var(--brass) 1}
+.clist th button{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:58px;padding:0 20px;font-weight:700;white-space:nowrap;cursor:pointer}
+.clist th button:focus-visible{outline:2px solid var(--accent);outline-offset:-4px}
+.clist th button::after{content:"\25B4\25BE";font-size:13px;letter-spacing:-1px;opacity:.6}
+.clist th[aria-sort=ascending] button::after{content:"\25B4";opacity:1;color:var(--accent);font-size:15px}
+.clist th[aria-sort=descending] button::after{content:"\25BE";opacity:1;color:var(--accent);font-size:15px}
+.clist td{height:58px;padding:0 20px;border-bottom:1px solid var(--rule);overflow-wrap:anywhere}
+.clist tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--on) 5%,transparent)}
+.clist tbody tr:not(.pad,.none):hover td{background:color-mix(in srgb,var(--accent) 18%,transparent)}
+.clist tr.pad td{background:none!important;border-bottom-color:transparent}
+.clist tr.none td{height:116px;background:none!important}.clist tr.none span{margin-right:14px}
+.clist tbody tr{animation:ctin .2s ease-out}@keyframes ctin{from{opacity:0}}
+#ct-info{margin:0;color:var(--on-soft)}
+.cpages{display:flex;flex-wrap:wrap;gap:6px}
+.cpages button,.cclear{font:inherit;color:var(--on);background:none;border:1.5px solid transparent;min-width:44px;min-height:44px;padding:0 12px;cursor:pointer}
+.cpages button:hover:not(:disabled),.cclear:hover{text-decoration:underline}.cpages button:disabled{opacity:.4;cursor:default}
+.cpages [aria-current]{border-color:var(--on);font-weight:700}.cclear{border-color:var(--field-line)}
+.cpages button:focus-visible,.cclear:focus-visible{outline:2px solid var(--on);outline-offset:2px}
+@media(max-width:820px){.ctab{font-size:16px}.ctop{flex-direction:column;align-items:stretch}.cfield{justify-content:space-between}.cfield input{flex:1;width:auto;min-width:0}
+ .clist .cno{width:6.6em}.clist th button,.clist td{padding:0 12px}.cbot{flex-direction:column;align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){.clist tbody tr{animation:none}}

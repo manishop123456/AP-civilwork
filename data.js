@@ -94,7 +94,6 @@ export const CLIENTS = [
 {name:"Mayur Farms, Karjat",tier:"good"},
 {name:"Marwah Steels Pvt. Ltd.",tier:"good",logo:"marwah-steels",w:357,h:219,s:46},
 {name:"Sumer Group",tier:"good",logo:"sumer-group",w:483,h:256,s:60},
-{name:"Karmvir Chiraj Realty LLP",tier:"good",logo:"karmvir-chiraj-realty",w:482,h:133,s:74},
 {name:"Prince Care Realty",tier:"good",logo:"prince-care-realty",w:259,h:74,s:64},
 {name:"Larsen & Toubro Limited",tier:"good",logo:"larsen-and-toubro-limited",w:225,h:225,s:34},
 {name:"RNA Builders Limited",tier:"good",logo:"rna-builders-limited",w:401,h:401,s:34},
@@ -102,6 +101,7 @@ export const CLIENTS = [
 {name:"Hubtown Limited",tier:"good",logo:"hubtown-limited",w:512,h:64,s:76},
 {name:"Shah Constructions",tier:"good",logo:"shah-constructions",w:497,h:91,s:76},
 {name:"Woodstock Group",tier:"good",logo:"woodstock-group",w:281,h:246,s:37,tile:"#293541"},
+{name:"Karmvir Chiraj Realty LLP",tier:"good",logo:"karmvir-chiraj-realty",w:482,h:133,s:74},
 {name:"Fankaar Interiors, Delhi",tier:"good"}];
 
 // Client testimonials. While this list is empty the section and its menu entry stay hidden.

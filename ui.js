@@ -113,6 +113,33 @@ export function mount(main){unmount();
   if(m('.tiles.best')){let n=0;['best','better','good'].forEach(t=>{m('.tiles.'+t).innerHTML=CLIENTS.filter(c=>c.tier==t).map((c,i)=>tile(c,i%5+(i/5|0))).join('')})}
   $$('.belt',main).forEach((b,k)=>{const h=Math.ceil(CLIENTS.length/2),l=(k?CLIENTS.slice(h):CLIENTS.slice(0,h)).map(tile).join('');b.innerHTML=`<ul class="tiles roller in">${l}</ul>`+(calm?'':`<ul class="tiles roller in" aria-hidden="true">${l}</ul>`)});
 
+  /* client list (Our Clients): search, sort and pages over CLIENTS. Each client keeps its number in the list */
+  const ct=m('#client-list');if(ct){
+    const all=CLIENTS.map((c,i)=>({no:i+1,name:c.name})),body=m('#ct-body'),info=m('#ct-info'),pages=m('#ct-pages'),q=m('#ct-q'),size=m('#ct-size'),ths=$$('thead th',ct);
+    let key='no',dir=1,page=1;
+    const draw=keep=>{
+      const s=q.value.trim().toLowerCase(),rows=all.filter(r=>r.name.toLowerCase().includes(s))
+        .sort((a,b)=>dir*(key=='no'?a.no-b.no:a.name.localeCompare(b.name,'en',{sensitivity:'base'})));
+      const per=size.value=='all'?Math.max(rows.length,1):+size.value,n=Math.max(1,Math.ceil(rows.length/per));page=Math.min(page,n);
+      const from=(page-1)*per,shown=rows.slice(from,from+per);
+      let html=shown.map(r=>`<tr><td>${r.no}</td><td>${esc(r.name)}</td></tr>`).join('');
+      if(!rows.length)html=`<tr class="none"><td colspan="2"><span>No client found for ‘${esc(q.value.trim())}’</span> <button type="button" class="cclear">Clear Search</button></td></tr>`;
+      // empty rows keep the table the same height on the last page, so the page does not jump
+      // (the no-match row takes the space of two rows, as its message can wrap on a phone)
+      if(size.value!='all')html+='<tr class="pad" aria-hidden="true"><td></td><td></td></tr>'.repeat(Math.max(0,per-(rows.length?shown.length:2)));
+      body.innerHTML=html;
+      info.textContent=`Showing ${rows.length?from+1:0} to ${from+shown.length} of ${rows.length} entries`+(s?` (filtered from ${all.length})`:'');
+      const b=(p,t,l,dis)=>`<button type="button" data-p="${p}"${p==page&&!l?' aria-current="page"':''}${l?` aria-label="${l}"`:` aria-label="Page ${p}"`}${dis?' disabled':''}>${t}</button>`;
+      pages.innerHTML=b(page-1,'Previous','Previous page',page==1)+Array.from({length:n},(_,i)=>b(i+1,i+1)).join('')+b(page+1,'Next','Next page',page==n);
+      ths.forEach(th=>{const k=th.querySelector('button').dataset.k;k==key?th.setAttribute('aria-sort',dir>0?'ascending':'descending'):th.removeAttribute('aria-sort')});
+      if(keep)(pages.querySelector(`[data-p="${keep}"]:not([disabled])`)||pages.querySelector('[aria-current]'))?.focus({preventScroll:true})};
+    q.addEventListener('input',()=>{page=1;draw()});
+    size.addEventListener('change',()=>{page=1;draw()});
+    ct.querySelector('thead').addEventListener('click',e=>{const k=e.target.closest('button')?.dataset.k;if(!k)return;dir=k==key?-dir:1;key=k;page=1;draw()});
+    pages.addEventListener('click',e=>{const t=e.target.closest('button[data-p]');if(!t||t.disabled)return;page=+t.dataset.p;draw(t.dataset.p)});
+    body.addEventListener('click',e=>{if(e.target.closest('.cclear')){q.value='';page=1;draw();q.focus()}});
+    draw()}
+
   /* testimonials */
   const qs=m('.quotes');if(qs&&TESTIMONIALS.length){qs.innerHTML=TESTIMONIALS.map(t=>`<li><blockquote>${esc(t.quote)}</blockquote>${t.logo?`<img src="img/clients/${esc(t.logo)}.webp" alt="" loading="lazy">`:''}<p><b>${esc(t.name)}</b>${esc(line([t.role,t.company]))}</p></li>`).join('');
     m('.qnav').hidden=TESTIMONIALS.length<2;m('.qnav').onclick=e=>{const k=+e.target.dataset.d;k&&qs.scrollBy({left:k*(qs.firstElementChild.offsetWidth+24),behavior:calm?'auto':'smooth'})}}
