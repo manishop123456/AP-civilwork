@@ -1,7 +1,7 @@
 // Everything the client may want to edit lives here.
 
 export const BRAND = 'APCIVILWORKS';
-export const EMAIL = 'apcivilwork@gmail.com';
+export const EMAIL = 'info.apcivilworks@gmail.com';
 // The enquiry form opens WhatsApp to this number (country code first, digits only). The number is not printed on the site.
 export const WHATSAPP = '919821114763';
 export const FOUNDER = 'Amarsingh P. Kumavat';
@@ -136,14 +136,13 @@ export const TEAM_PHOTOS = [
 // Glimpse of Our Projects (Our Services). Files in img/sites/.
 export const SITE_PHOTOS = [
 ['lobby-onyx','Reception with onyx-look wall slabs, a green wall and a dark marble desk'],
-['facade-1','House faced in travertine, with carved stone bands on every balcony'],
-['reception','96 Tagore reception in dark stone with a polished marble floor'],
+['hallway','Hallway with a polished marble floor between fluted glass panels'],
+['kitchen','Long kitchen with a polished stone floor'],
 ['tagore-wall','96 Tagore boundary wall in black veined stone'],
-['lift-onyx','Lift lobby lined with banded stone slabs'],
-['notan-house','Notan House entrance wall in grey veined stone'],
-['lounge','Lounge with a polished large-format stone floor'],
-['facade-3','Travertine facade with a carved relief panel'],
-['cafe-tables','Caf\u00e9 with grey marble walls and tables'],
-['relief-wall','Lit relief wall in carved stone above a tiled floor'],
-['cafe-counter','Caf\u00e9 counter built in grey marble'],
+['lobby-model','Lobby with sculpted columns around a building model, on a polished stone floor'],
+['bathroom','Bathroom finished in stone, with a walk-in shower and freestanding bath'],
+['foyer-bench','Foyer with a veined stone bench and a polished marble floor, opening onto the dining room'],
+['bedroom','Bedroom with a herringbone wood floor and a wood-panelled wall'],
+['entrance-hall','Double-height entrance hall with a beige stone floor'],
+['living-dining','Living and dining room with a stone-topped dining table and a polished floor'],
 ['facade-6','Travertine house seen from the street corner']];
