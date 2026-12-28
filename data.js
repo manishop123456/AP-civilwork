@@ -48,7 +48,7 @@ export const PROJECTS = [
 export const STOPS = ["Borivali","Kandivali","Goregaon","Ram Mandir","Jogeshwari","Andheri","Juhu","Santacruz","Bandra","BKC","Mahim","Prabhadevi","Wadala","Nepean Sea Road","Fort","Beyond Mumbai","Other sites"];
 // Projects whose only photos carry a property-portal watermark. They show a marble name tile instead.
 // When a clean photo arrives, save it as img/<id>.jpg and take the id out of this list.
-export const NO_PHOTO = ["zinnia", "ibsnor"];
+export const NO_PHOTO = ["ibsnor"];
 // More photos of one project, shown when its row is opened: img/<id>/<n>.webp and a small <n>-s.webp
 export const GALLERY = {tagore: [
 'Stone-faced columns and planters at the entrance',
