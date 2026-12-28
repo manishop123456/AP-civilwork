@@ -160,9 +160,9 @@ header img{width:92px}#nav{font-size:15px;font-weight:500}#nav>ul{display:flex;a
 .quotes li{flex:0 0 min(100%,560px);scroll-snap-align:start;background:var(--field);padding:32px;display:flex;flex-direction:column;gap:24px}
 blockquote{margin:0;font-size:21px;line-height:1.45;flex:1}.quotes img{width:120px}.quotes p{margin:0;color:var(--on-soft)}.quotes b{display:block;color:var(--on)}.qnav{display:flex;gap:12px;margin-top:24px}
 
-.counts{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin:56px 0 88px}
+.counts{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:32px;margin:56px 0 88px}
 .counts div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:12px}.counts dt{color:var(--soft);max-width:24ch;line-height:1.4}
-.counts dd{font-stretch:125%;font-weight:680;font-size:clamp(48px,7vw,108px);line-height:.9;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.counts dd{font-stretch:125%;font-weight:680;font-size:clamp(44px,5.6vw,88px);line-height:.9;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
 /* awards: text and photo change sides, the photo swings in from its side and uncovers tile by tile */
 @property --o{syntax:"<number>";inherits:true;initial-value:1}
 .won{display:grid;gap:clamp(72px,12vh,140px);margin-top:64px;perspective:1600px}
