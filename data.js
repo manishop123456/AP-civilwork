@@ -145,4 +145,5 @@ export const SITE_PHOTOS = [
 ['bedroom','Bedroom with a herringbone wood floor and a wood-panelled wall'],
 ['entrance-hall','Double-height entrance hall with a beige stone floor'],
 ['living-dining','Living and dining room with a stone-topped dining table and a polished floor'],
-['facade-6','Travertine house seen from the street corner']];
+['facade-6','Travertine house seen from the street corner'],
+['tagore-reception','96 Tagore reception wall in grey veined stone, with a bronze display niche']];
