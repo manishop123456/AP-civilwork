@@ -3,9 +3,7 @@
 export const BRAND = 'APCIVILWORKS';
 export const EMAIL = 'info.apcivilworks@gmail.com';
 // The enquiry form opens WhatsApp to this number (country code first, digits only). The number is not printed on the site.
-export const WHATSAPP = '919821114763';
-// Phone number on the Contact page. On a phone, tapping it starts a call.
-export const PHONE = '+91 95716 10763';
+export const WHATSAPP = '919571610763';
 export const FOUNDER = 'Amarsingh Kumavat';
 
 // Marble on the 3D logo: 'makrana' (white, as in the client's logo) or 'portoro' (black with gold veins).

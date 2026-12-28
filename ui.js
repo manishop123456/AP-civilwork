@@ -1,4 +1,4 @@
-import {BRAND,EMAIL,PHONE,WHATSAPP,FOUNDER,PROJECTS,GALLERY,ONGOING,CLIENTS,TESTIMONIALS,SERVICES,AWARDS,NO_PHOTO,TEAM_PHOTOS,SITE_PHOTOS} from './data.js';
+import {BRAND,EMAIL,WHATSAPP,FOUNDER,PROJECTS,GALLERY,ONGOING,CLIENTS,TESTIMONIALS,SERVICES,AWARDS,NO_PHOTO,TEAM_PHOTOS,SITE_PHOTOS} from './data.js';
 import {SVC,at} from './timing.js';
 import L from './logo.js';
 const $=q=>document.querySelector(q), $$=(q,r=document)=>[...r.querySelectorAll(q)];
@@ -9,7 +9,7 @@ const small=matchMedia('(max-width:820px)'), wide=matchMedia('(min-width:1281px)
 
 /* text that lives in data.js, for the part of the page given */
 const fill=r=>{$$('[data-founder]',r).forEach(e=>e.textContent=FOUNDER);$$('[data-founder-alt]',r).forEach(e=>e.alt=`${FOUNDER}, founder of ${BRAND}`);
-  $$('[data-email]',r).forEach(e=>{e.textContent=EMAIL;e.href='mailto:'+EMAIL});$$('[data-phone]',r).forEach(e=>{e.textContent=PHONE;e.href='tel:'+PHONE.replace(/\s/g,'')});};
+  $$('[data-email]',r).forEach(e=>{e.textContent=EMAIL;e.href='mailto:'+EMAIL});};
 
 /* full-screen photos */
 const box=$('#box');let set=[],at0=0;
