@@ -128,7 +128,7 @@ header img{width:92px}#nav{font-size:15px;font-weight:500}#nav>ul{display:flex;a
 .thumbs button,.gal button{display:block;width:100%;height:100%;padding:0;border:0;background:var(--track);cursor:pointer;overflow:hidden}.thumbs button{aspect-ratio:1}
 .thumbs img,.gal img{width:100%;height:100%;object-fit:cover;transition:scale .6s cubic-bezier(.2,.8,.2,1)}:is(.thumbs,.gal) button:hover img{scale:1.05}
 
-.going{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 24px;margin-top:40px}.going div{overflow:hidden;border-bottom:4px solid;border-image:var(--brass) 1}.going img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:scale .8s cubic-bezier(.2,.8,.2,1)}.going li:hover img{scale:1.06}.going h3{font-size:24px;margin:16px 0 4px}.going p{margin:0;color:var(--soft)}.going .state{font-weight:600;color:var(--ink)}
+#ongoing .plist{margin-top:40px}
 
 .slab{background:var(--bg) var(--slab) center/cover;overflow:hidden}[data-theme="2"] .slab{background-blend-mode:luminosity}.slab::after{content:"";position:absolute;inset:5px 0 0;background:var(--veil)}.slab>*{position:relative;z-index:1}
 .tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}.best{margin:48px 0 16px}
@@ -277,7 +277,7 @@ body{font-size:16px}
 .tiles,.good{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.belt li{width:150px}.best li:first-child{grid-column:1/-1;aspect-ratio:3/1.3}.best li:first-child img{width:50%!important}
 .counts{grid-template-columns:1fr 1fr;gap:40px 20px;margin:40px 0 64px}
 .won li,.won li:nth-child(even),.who{grid-template-columns:minmax(0,1fr)}.won li button,.won li:nth-child(even) button{order:-1}.won li:not(.in) button{--side:.4!important}.won{gap:64px;margin-top:40px}
-.who>div:last-child{order:-1;padding-bottom:0}.going{grid-template-columns:minmax(0,1fr)}.gal.six{grid-template-columns:1fr 1fr;gap:8px}
+.who>div:last-child{order:-1;padding-bottom:0}.gal.six{grid-template-columns:1fr 1fr;gap:8px}
 .gal.glimpse{grid-template-columns:1fr 1fr;gap:8px}.gal.glimpse li,.gal.glimpse li:nth-child(n){grid-column:auto;height:auto;aspect-ratio:1}.title .intro{font-size:15px}
 #cf{grid-template-columns:minmax(0,1fr)}.foot{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 20px}.fmeet{grid-column:1/-1}.fmeet>a{overflow-wrap:anywhere}.send .btn{width:100%}
 }
