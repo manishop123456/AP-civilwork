@@ -4,7 +4,7 @@ export const BRAND = 'APCIVILWORKS';
 export const EMAIL = 'info.apcivilworks@gmail.com';
 // The enquiry form opens WhatsApp to this number (country code first, digits only). The number is not printed on the site.
 export const WHATSAPP = '919821114763';
-export const FOUNDER = 'Amarsingh P. Kumavat';
+export const FOUNDER = 'Amarsingh Kumavat';
 
 // Marble on the 3D logo: 'makrana' (white, as in the client's logo) or 'portoro' (black with gold veins).
 // The light themes always use the dark stone, as white would disappear into the page.
@@ -120,7 +120,7 @@ export const SERVICES = [
 
 // Awards: title, who gave it and when, text, photo in img/awards/, what the photo shows
 export const AWARDS = [
-['Contractor of the Month','Viceroy Properties, August 2025','Presented to APCIVILWORKS for exceptional performance and dedication on site.','contractor','Amarsingh P. Kumavat receiving the trophy and certificate from Viceroy Properties'],
+['Contractor of the Month','Viceroy Properties, August 2025','Presented to APCIVILWORKS for exceptional performance and dedication on site.','contractor','Amarsingh Kumavat receiving the trophy and certificate from Viceroy Properties'],
 ['Quality Champion of the Month','Viceroy Properties, August 2023','Awarded for Best Contractor in Finishing and for meeting the project\u2019s quality targets.','quality-champion','Quality Champion of the Month certificate from Viceroy Properties, August 2023'],
 ['Best Safety Award','MS Realty, K-2 Courtyard, Kalina','A Certificate of Appreciation for our site team\u2019s exemplary and proactive safety efforts.','safety','Certificate of Appreciation for safety efforts from MS Realty, K-2 Courtyard']];
 

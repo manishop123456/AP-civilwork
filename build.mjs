@@ -7,7 +7,7 @@ import {SERVICES,ONGOING,CLIENTS} from './data.js';
 
 const PAGES=[
  {file:'index.html',src:'home',label:'Home'},
- {file:'about.html',src:'about',label:'About Us',sub:[['company','About the Company'],['founder','Founder'],['mission','Mission and Vision'],['why','Why Choose APCIVILWORKS'],['awards','Awards and Recognition'],['team','The People Behind Every Build']]},
+ {file:'about.html',src:'about',label:'About Us',sub:[['company','About the Company'],['founder','Founder'],['mission','Mission and Vision'],['why','Why Choose APCIVILWORKS'],['awards','Achievement and Recognition'],['team','Team Behind Your Dreams']]},
  {file:'services.html',src:'services',label:'Our Services',sub:SERVICES.map(s=>[s[2],s[0]])},
  {file:'process.html',src:'process',label:'Our Process'},
  {file:'completed-projects.html',src:'completed',label:'Completed Projects'},
