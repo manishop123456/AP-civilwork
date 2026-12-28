@@ -113,12 +113,7 @@ header img{width:92px}#nav{font-size:15px;font-weight:500}#nav>ul{display:flex;a
 .wrap{width:min(1280px,100% - max(10vw,40px));margin-inline:auto}
 .stone{background:var(--surface) url(tex/makrana.jpg) center/cover;background-blend-mode:multiply;color:var(--on)}
 .lead{font-size:19px;color:var(--soft)}.stone .lead{color:var(--on-soft)}
-.rail{display:flex;overflow-x:auto;margin:40px 0 32px;padding:6px 4px 10px;position:relative;scrollbar-width:thin}
-.rail button{flex:1 0 auto;appearance:none;background:var(--brass) no-repeat 0 14px/100% 5px;border:0;font:500 14px/1.2 Archivo,sans-serif;padding:36px 11px 8px 0;min-height:64px;text-align:left;position:relative;cursor:pointer;white-space:nowrap}
-.rail button::before{content:"";position:absolute;left:0;top:7px;width:19px;height:19px;border-radius:50%;background:var(--field);border:4px solid var(--on);transition:scale .25s}
-.rail button:hover::before{scale:1.2}.rail button[aria-pressed=true]{font-weight:750}.rail button[aria-pressed=true]::before{background:var(--on)}
-.rail button.off{background:none;padding-left:0;margin-left:8px}.rail button.off::before{border-radius:0}
-#completed .going{margin-top:0}#completed .going p{color:var(--on-soft)}.going div>button{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer}.going .ntile{height:auto;aspect-ratio:4/3}
+#completed .going p{color:var(--on-soft)}.going div>button{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer}.going .ntile{height:auto;aspect-ratio:4/3}
 .going .more{margin-top:8px;background:none;border:0;padding:8px 0;min-height:44px;font:600 15px/1.2 Archivo,sans-serif;color:inherit;cursor:pointer;text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:.25em}
 .thumbs{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:12px}
 .thumbs button,.gal button{display:block;width:100%;height:100%;padding:0;border:0;background:var(--track);cursor:pointer;overflow:hidden}.thumbs button{aspect-ratio:1}

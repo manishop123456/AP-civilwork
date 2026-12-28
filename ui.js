@@ -1,4 +1,4 @@
-import {BRAND,EMAIL,PHONE,WHATSAPP,FOUNDER,PROJECTS,STOPS,GALLERY,ONGOING,CLIENTS,TESTIMONIALS,SERVICES,AWARDS,NO_PHOTO,TEAM_PHOTOS,SITE_PHOTOS} from './data.js';
+import {BRAND,EMAIL,PHONE,WHATSAPP,FOUNDER,PROJECTS,GALLERY,ONGOING,CLIENTS,TESTIMONIALS,SERVICES,AWARDS,NO_PHOTO,TEAM_PHOTOS,SITE_PHOTOS} from './data.js';
 import {SVC,at} from './timing.js';
 import L from './logo.js';
 const $=q=>document.querySelector(q), $$=(q,r=document)=>[...r.querySelectorAll(q)];
@@ -88,15 +88,13 @@ export function mount(main){unmount();
   gallery(m('#sitepics'),'sites',SITE_PHOTOS);
   gallery(m('#crew'),'team',TEAM_PHOTOS);
 
-  /* completed projects: photo cards like Ongoing, filtered by area; a project with more photos opens them in the viewer */
+  /* completed projects: photo cards like Ongoing; a project with more photos opens them in the viewer */
   const list=m('#list');
-  if(list&&m('#rail')){let stop='All';
-    m('#rail').innerHTML=['All',...STOPS].map(s=>`<button type="button" aria-pressed="${s=='All'}" class="${/Beyond|Other|All/.test(s)?'off':''}" data-k="${s}">${s=='All'?'All '+PROJECTS.length:s}</button>`).join('');
+  if(list&&m('#completed')){
     const card=([id,n,d,a])=>{const g=GALLERY[id],pic=NO_PHOTO.includes(id)?`<div class="ntile"><b>${esc(n)}</b><span>Photo to follow</span></div>`:`<img src="img/${id}.jpg" alt="${esc(line([n,a||d]))}" loading="lazy" decoding="async">`;
       return `<li><div>${g?`<button type="button" data-id="${id}" aria-label="Open ${g.length} photos of ${esc(n)}">${pic}</button>`:pic}</div><h3>${esc(n)}</h3><p>${esc(line([d,a]))}</p>${g?`<button type="button" class="more" data-id="${id}">View ${g.length} photos</button>`:''}</li>`};
-    const draw=()=>{list.innerHTML=PROJECTS.filter(p=>stop=='All'||p[4]==stop).map(card).join('')};
+    const draw=()=>{list.innerHTML=PROJECTS.map(card).join('')};
     list.onclick=e=>{const b=e.target.closest('button[data-id]');if(!b)return;const id=b.dataset.id,p=PROJECTS.find(p=>p[0]==id);open(GALLERY[id].map((c,i)=>[`img/${id}/${i+1}.webp`,`${p[1]}: ${c}`]),0)};
-    m('#rail').onclick=e=>{const b=e.target.closest('button');if(!b)return;stop=b.dataset.k;$$('#rail button',main).forEach(x=>x.setAttribute('aria-pressed',x==b));draw()};
     draw();
     addEventListener('claude:export',e=>e.detail.setRows('#list',PROJECTS.map(p=>({Project:p[1],Developer:p[2],Location:p[3]}))),sig)}
 
